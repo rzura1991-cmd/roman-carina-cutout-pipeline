@@ -1,0 +1,51 @@
+# Region file format: DS9 version 4.1
+# Target: Carina Nebula / Gum 31 — Pixel #586797 (RA=158.7438, Dec=-58.6254)
+global dashlist=8 3 width=2 font="helvetica 9 normal roman" select=1 highlite=1
+fk5
+ellipse(158.7441089,-58.6284162,0.350",0.162",25.9) # color=green text={#1 candidate_galaxy (mAB=23.70)}
+circle(158.7458094,-58.6281909,0.350") # color=cyan text={#2 point_star (mAB=23.07)}
+ellipse(158.7442491,-58.6278353,0.350",0.318",78.3) # color=green text={#3 candidate_galaxy (mAB=22.72)}
+circle(158.7436202,-58.6276607,0.350") # color=cyan text={#4 point_star (mAB=24.44)}
+ellipse(158.7482004,-58.6274005,0.350",0.289",-40.9) # color=green text={#5 candidate_galaxy (mAB=22.67)}
+ellipse(158.7423957,-58.6273632,0.350",0.328",53.0) # color=green text={#6 candidate_galaxy (mAB=23.11)}
+ellipse(158.7494242,-58.6272884,0.350",0.252",-12.6) # color=green text={#7 candidate_galaxy (mAB=22.58)}
+ellipse(158.7411263,-58.6269285,0.350",0.316",12.4) # color=green text={#8 candidate_galaxy (mAB=22.53)}
+ellipse(158.7380779,-58.6268839,0.350",0.298",-17.9) # color=green text={#9 candidate_galaxy (mAB=23.82)}
+ellipse(158.7494692,-58.6268293,0.350",0.238",29.0) # color=green text={#10 candidate_galaxy (mAB=23.21)}
+circle(158.7437978,-58.6264418,0.350") # color=magenta text={#11 embedded_protostar (mAB=24.10)}
+circle(158.7385813,-58.6257021,0.350") # color=cyan text={#12 point_star (mAB=19.58)}
+ellipse(158.7491660,-58.6252618,0.350",0.297",-51.3) # color=green text={#13 candidate_galaxy (mAB=22.80)}
+ellipse(158.7466870,-58.6249085,0.350",0.167",-74.5) # color=green text={#14 candidate_galaxy (mAB=22.09)}
+ellipse(158.7447104,-58.6248929,0.350",0.344",58.6) # color=green text={#15 candidate_galaxy (mAB=22.31)}
+ellipse(158.7431018,-58.6246854,0.350",0.211",-44.6) # color=green text={#16 candidate_galaxy (mAB=21.91)}
+ellipse(158.7490466,-58.6245040,0.350",0.319",-48.9) # color=green text={#17 candidate_galaxy (mAB=23.48)}
+ellipse(158.7382599,-58.6242006,0.350",0.320",-79.9) # color=green text={#18 candidate_galaxy (mAB=23.16)}
+ellipse(158.7443969,-58.6236377,0.350",0.332",-18.7) # color=green text={#19 candidate_galaxy (mAB=20.69)}
+circle(158.7451463,-58.6232364,0.350") # color=cyan text={#20 point_star (mAB=19.41)}
+circle(158.7477867,-58.6230423,0.350") # color=cyan text={#21 point_star (mAB=21.68)}
+ellipse(158.7426724,-58.6230968,0.350",0.287",56.3) # color=green text={#22 candidate_galaxy (mAB=22.73)}
+ellipse(158.7455879,-58.6225055,0.350",0.311",23.2) # color=green text={#23 candidate_galaxy (mAB=20.93)}
+circle(158.7411704,-58.6224928,0.350") # color=cyan text={#24 point_star (mAB=21.41)}
+ellipse(158.7445705,-58.6224674,0.350",0.227",-44.5) # color=green text={#25 candidate_galaxy (mAB=22.16)}
+circle(158.7411227,-58.6283249,0.350") # color=cyan text={#26 point_star (mAB=17.42)}
+circle(158.7399781,-58.6278471,0.350") # color=cyan text={#27 point_star (mAB=22.14)}
+ellipse(158.7474403,-58.6282407,0.350",0.306",-55.6) # color=green text={#28 candidate_galaxy (mAB=21.29)}
+ellipse(158.7478757,-58.6279645,0.350",0.312",-23.3) # color=green text={#29 candidate_galaxy (mAB=21.29)}
+ellipse(158.7393718,-58.6275223,0.350",0.316",-17.2) # color=green text={#30 candidate_galaxy (mAB=20.94)}
+ellipse(158.7391880,-58.6272842,0.350",0.324",-51.9) # color=green text={#31 candidate_galaxy (mAB=22.91)}
+circle(158.7470829,-58.6265713,0.350") # color=cyan text={#32 point_star (mAB=17.19)}
+ellipse(158.7479761,-58.6266458,0.350",0.183",-74.2) # color=green text={#33 candidate_galaxy (mAB=21.72)}
+ellipse(158.7419162,-58.6260267,0.350",0.302",47.8) # color=green text={#34 candidate_galaxy (mAB=20.64)}
+circle(158.7423962,-58.6257005,0.350") # color=cyan text={#35 point_star (mAB=18.75)}
+circle(158.7475137,-58.6253827,0.350") # color=cyan text={#36 point_star (mAB=19.36)}
+circle(158.7476814,-58.6248207,0.350") # color=cyan text={#37 point_star (mAB=19.86)}
+ellipse(158.7480965,-58.6245412,0.350",0.312",38.8) # color=green text={#38 candidate_galaxy (mAB=20.80)}
+circle(158.7410717,-58.6244531,0.350") # color=cyan text={#39 point_star (mAB=19.87)}
+circle(158.7419345,-58.6240908,0.350") # color=cyan text={#40 point_star (mAB=16.50)}
+circle(158.7396077,-58.6244245,0.350") # color=cyan text={#41 point_star (mAB=19.29)}
+ellipse(158.7390414,-58.6244027,0.350",0.295",-74.3) # color=green text={#42 candidate_galaxy (mAB=20.78)}
+ellipse(158.7387616,-58.6233205,0.350",0.161",38.8) # color=green text={#43 candidate_galaxy (mAB=21.05)}
+circle(158.7386976,-58.6225083,0.350") # color=cyan text={#44 point_star (mAB=15.70)}
+ellipse(158.7436845,-58.6229187,0.350",0.277",-6.7) # color=green text={#45 candidate_galaxy (mAB=20.89)}
+circle(158.7438106,-58.6226207,0.350") # color=cyan text={#46 point_star (mAB=19.69)}
+ellipse(158.7431643,-58.6225374,0.350",0.313",-25.1) # color=green text={#47 candidate_galaxy (mAB=22.49)}
