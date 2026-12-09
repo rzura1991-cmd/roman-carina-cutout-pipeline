@@ -6,6 +6,11 @@ Tested on a `200 × 200` pixel (`22" × 22"`) cutout centered in the **Carina Ne
 
 * **Full Scientific Write-Up & Catalog Tables:** See [gum31_roman_analysis_report.md](gum31_roman_analysis_report.md) for the complete analysis of Carina Nebula / Gum 31 (`Pixel #586797`), including **ESA Gaia DR3** parallax confirmations and **NASA/IPAC IRSA** (`Spitzer/GLIMPSE`, `AllWISE`) cross-matches.
 
+![Carina Nebula Multi-Filter Composite](sample_outputs/pixel_586797_multi_obs_composite.png)
+
+![Gaia-Unseen Infrared Finder Chart](sample_outputs/pixel_586797_gaia_unseen_finder.png)
+
+
 ---
 
 ## Key Features
