@@ -4,6 +4,8 @@ A reproducible Python pipeline for querying public space telescope data from the
 
 Tested on a `200 × 200` pixel (`22" × 22"`) cutout centered in the **Carina Nebula / Gum 31** star-forming region (`RA = 158.7438°`, `Dec = -58.6254°`).
 
+* **Full Scientific Write-Up & Catalog Tables:** See [gum31_roman_analysis_report.md](gum31_roman_analysis_report.md) for the complete analysis of Carina Nebula / Gum 31 (`Pixel #586797`), including **ESA Gaia DR3** parallax confirmations and **NASA/IPAC IRSA** (`Spitzer/GLIMPSE`, `AllWISE`) cross-matches.
+
 ---
 
 ## Key Features
