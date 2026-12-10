@@ -1,76 +1,105 @@
-# Multi-Band Infrared Cutout & Photometry Pipeline (Roman / HST / JWST)
+# Roman Space Telescope WFI Near-Infrared Photometry & Cross-Match Pipeline (Carina Nebula / Gum 31)
 
-A reproducible Python pipeline for querying public space telescope data from the **Mikulski Archive for Space Telescopes (MAST)**, aligning multi-filter near-infrared mosaics onto a shared World Coordinate System (WCS) grid, and performing forced AB-magnitude photometry to identify dust-embedded protostars and background galaxies.
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Astropy](https://img.shields.io/badge/Astropy-Powered-FF5000?logo=astropy&logoColor=white)](https://www.astropy.org/)
+[![Archive: MAST](https://img.shields.io/badge/Archive-MAST%20%7C%20Roman%20L3-0B3D91)](https://mast.stsci.edu/)
+[![Cross-Match: Gaia DR3 & IRSA](https://img.shields.io/badge/Cross--Match-Gaia%20DR3%20%7C%20IRSA-2E8B57)](https://gea.esac.esa.int/archive/)
 
-Tested on a `200 × 200` pixel (`22" × 22"`) cutout centered in the **Carina Nebula / Gum 31** star-forming region (`RA = 158.7438°`, `Dec = -58.6254°`).
-
-* **Full Scientific Write-Up & Catalog Tables:** See [gum31_roman_analysis_report.md](gum31_roman_analysis_report.md) for the complete analysis of Carina Nebula / Gum 31 (`Pixel #586797`), including **ESA Gaia DR3** parallax confirmations and **NASA/IPAC IRSA** (`Spitzer/GLIMPSE`, `AllWISE`) cross-matches.
-
-![Carina Nebula Multi-Filter Composite](sample_outputs/pixel_586797_multi_obs_composite.png)
-
-![Gaia-Unseen Infrared Finder Chart](sample_outputs/pixel_586797_gaia_unseen_finder.png)
-
+A reproducible Python astrophysics pipeline for retrieving calibrated **Nancy Grace Roman Space Telescope Wide Field Instrument (WFI)** Level 3 mosaic cutouts (`_coadd.asdf`), performing multi-band WCS alignment, 2D nebular background subtraction, forced Kron AB-magnitude photometry, and multi-archive cross-matching against **ESA Gaia DR3** and **NASA/IPAC IRSA** (Spitzer/GLIMPSE & AllWISE).
 
 ---
 
-## Key Features
+## Multi-Band Cutout & Finder Preview
 
-* **Automated Sky-Cell Footprint Matching:** Queries MAST for Level 3 `_coadd.asdf` mosaics across `F106` (`1.06 µm`), `F184` (`1.84 µm`), and `F213` (`2.13 µm`), evaluating `gwcs` bounds across candidate tiles to isolate the exact sky cell covering target coordinates.
-* **Multi-Observatory Alignment:** Resamples overlapping **Hubble (`HST`)** and **Webb (`JWST`)** FITS mosaics onto Roman's `0.11"/px` native plate scale via flux-conserving `reproject_adaptive`.
-* **Inverse-Variance Detection & Forced Photometry:** Subtracts diffuse nebular emission with `photutils.background.Background2D`, builds a deep `F184 + F213` detection stack, and extracts forced Kron AB magnitudes across all bands.
-* **Extinction-Based Source Classification:** Flags heavily dust-reddened sources and `F106` dropouts (`F106 − F213 ≥ 1.5` mag) as embedded protostar candidates alongside compact foreground stars and extended background galaxies.
-* **Multi-Format Scientific Exports:**
-  * `*_multi_obs_aligned.fits` — WCS-aligned multi-extension FITS cube
-  * `*_source_catalog.csv` — Coordinates, morphological metrics (`FWHM`, ellipticity), and AB magnitudes
-  * `*_sources.reg` — Color-coded FK5 region overlay for **SAOImageDS9** and **Aladin**
-  * `*_multi_obs_composite.png` — 4-panel comparison contrasting short-wavelength extinction (`F106`), long-wavelength penetration (`F213`), detection apertures, and a multi-band RGB composite
+| 4-Panel Roman WFI Cutout (`F106` / `F184` / `F213` / `RGB`) | `F213` WCS Finder Chart (Gaia/Spitzer/WISE-Unseen Sources) |
+| :---: | :---: |
+| ![Multi-Observatory Composite](sample_outputs/pixel_586797_multi_obs_composite.png) | ![Gaia-Unseen Finder Chart](sample_outputs/pixel_586797_gaia_unseen_finder.png) |
+
+---
+
+## Target Field & Observational Summary
+
+* **Complex / Region:** Gum 31 / NGC 3324 (Carina Nebula Star-Forming Complex)
+* **Target Coordinates (J2000):** `RA = 158.7438°`, `Dec = -58.6254°`
+* **Mosaic Reference:** Roman Adopt-a-Pixel ID `#586797` (Mosaic pixel `x = 31396, y = 13917`)
+* **Roman Level 3 Sky-Cell Tile:** `160m57x30y41` (`_coadd.asdf`)
+* **Filters Analyzed:** `F106` (`1.06 µm`), `F184` (`1.84 µm`), and `F213` (`2.13 µm`)
+* **Cutout Dimensions:** `200 × 200 pixels` (`22.0" × 22.0"` at `0.11"/pixel`)
+
+---
+
+## Key Scientific Findings
+
+1. **Cluster Membership Confirmed via ESA Gaia DR3:** Cross-matching the brightest `F213` detections within `3.0"` confirms three physical Gum 31 cluster stars (`#55`, `#39`, and `#12`) sharing parallaxes of `0.362–0.378 mas` (`~8,600–9,000 ly`), alongside bright star `#23` (`F213 = 17.42 mag`), which is completely obscured at optical wavelengths (`G > 21 mag`, $A_V > 3.5\text{ mag}$).
+2. **Eight Archive-Unseen Infrared Candidates:** Querying ESA Gaia DR3 (`1.5"` cone) and NASA/IPAC IRSA (`3.0"` cone across Spitzer/GLIMPSE and AllWISE) reveals **eight faint near-infrared sources** (`F213 = 22.83–24.77 AB mag`, including complete `F106` dropouts `#40` and `#36`) with zero prior optical or mid-infrared detections.
+3. **Compact Southern Sub-Grouping:** Sources `#36`, `#37`, and `#11` form a tight `~2"` (`~5,300 AU` at Gum 31's distance) infrared grouping embedded inside a dark dust lane.
+
+For full astrometric and photometric tables, see [`gum31_roman_report.md`](gum31_roman_report.md) and the LaTeX preprint template [`gum31_roman_report.tex`](gum31_roman_report.tex).
 
 ---
 
 ## Repository Structure
 
 ```text
-├── roman_pixel_pipeline2.py        # Main MAST query, WCS alignment & photometry pipeline
-├── test_mock_roman_pipeline.py     # Offline synthetic 5-band test script (no archive required)
-├── requirements.txt                # Python 3.11 / 3.12 dependencies
-└── sample_outputs/                 # Example PNG composite, catalog CSV, and DS9 .reg file
+roman-carina-cutout-pipeline/
+├── roman_pixel_pipeline2.py      # MAST query, Cutout2D, reproject, Background2D & Kron photometry
+├── crossmatch.py                 # ESA Gaia DR3 TAP cone search & parallax distance estimation
+├── finder_and_ir_check.py        # Spitzer/GLIMPSE & AllWISE IRSA check + WCS finder chart
+├── test_mock_roman_pipeline.py   # Offline unit test suite using synthetic ASDF/FITS cutouts
+├── requirements.txt              # Pinned Python dependencies
+├── references.bib                # NASA ADS BibTeX entries (Roman WFI, Gaia DR3, Astropy, Photutils)
+├── gum31_roman_report.md         # Full scientific write-up and photometric catalog tables
+├── gum31_roman_report.tex        # Ready-to-compile AASTeX / LaTeX two-column preprint
+├── gum31_roman_report.pdf        # Compiled PDF preprint report
+└── sample_outputs/               # Generated PNG figures and CSV catalogs
+    ├── pixel_586797_multi_obs_composite.png
+    └── pixel_586797_gaia_unseen_finder.png
 ```
 
 ---
 
-## Quick Start
+## Quickstart (Windows PowerShell)
 
-### 1. Environment Setup (Python 3.11 or 3.12)
-```bash
+### 1. Clone & Set Up Virtual Environment
+```powershell
+git clone https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline.git
+cd roman-carina-cutout-pipeline
+
 python -m venv roman-env
-# Windows PowerShell:
 .\roman-env\Scripts\Activate.ps1
-# macOS / Linux:
-source roman-env/bin/activate
-
 pip install -r requirements.txt
 ```
 
-### 2. Verify Locally with Synthetic Data
-Run the offline test script to verify `Background2D` subtraction, `photutils` segmentation, and DS9 region generation without downloading archive mosaics:
-```bash
+### 2. Run the Full Pipeline
+```powershell
+# Step 1: Download/align Roman L3 cutouts, subtract nebular background, and run photometry
+python roman_pixel_pipeline2.py
+
+# Step 2: Cross-match bright detections against ESA Gaia DR3
+python crossmatch.py
+
+# Step 3: Check red detections against Spitzer/GLIMPSE & AllWISE and render WCS finder chart
+python finder_and_ir_check.py
+```
+
+### 3. Run Offline Verification Tests
+```powershell
 python test_mock_roman_pipeline.py
 ```
 
-### 3. Run Against Live MAST Data
-```bash
-python roman_pixel_pipeline2.py
-```
+---
+
+## Methodology Overview
+
+* **Tile Discovery:** Queries MAST for Level 3 `_coadd.asdf` mosaics overlapping `(158.7438°, -58.6254°)` and validates footprint coverage using spherical `s_region` polygons and `gwcs` bounding boxes.
+* **Alignment & Background Modeling:** Resamples `200 × 200 px` cutouts onto a shared tangent-plane WCS (`reproject_adaptive`) and models diffuse H II gas emission using `photutils.background.Background2D`.
+* **Detection & AB Calibration:** Extracts sources from an inverse-variance weighted `F184 + F213` stack (`SNR >= 2.6`, `N_pix >= 8`) and converts surface brightness ($\mathrm{MJy\,sr^{-1}}$) inside Kron apertures into AB magnitudes via $m_{\mathrm{AB}} = -2.5 \log_{10}(F_\nu / 1\,\mathrm{Jy}) + 8.90$.
 
 ---
 
-## Methodology & Notes
+## Data & Software Acknowledgments
 
-* **Surface Brightness to AB Magnitude:** Roman Level 3 data arrays in `MJy/sr` are converted to flux density per pixel using the local pixel solid angle (`sr/px`) before computing `m_AB = -2.5 log10(F_Jy) + 8.90`.
-* **Development Note:** Built and refined iteratively using Python scientific libraries (`astropy`, `roman_datamodels`, `gwcs`, `reproject`, `photutils`, `astroquery`) with AI-assisted coding workflows.
-
----
-
-## Data Acknowledgments
-
-* Observational data retrieved from the **Mikulski Archive for Space Telescopes (MAST)** at the Space Telescope Science Institute (STScI).
+* **MAST / STScI:** Nancy Grace Roman Space Telescope Wide Field Instrument (WFI) Level 3 mosaic data obtained from the Mikulski Archive for Space Telescopes.
+* **ESA Gaia DR3:** Astrometric parallaxes and $G$-band photometry from the European Space Agency Gaia Archive (`gaiadr3.gaia_source`).
+* **NASA/IPAC IRSA:** Mid-infrared cross-matching against Spitzer/GLIMPSE and AllWISE catalogs.
+* **Core Libraries:** `astropy`, `roman_datamodels`, `gwcs`, `reproject`, `photutils`, `astroquery`, `numpy`, and `matplotlib`.
