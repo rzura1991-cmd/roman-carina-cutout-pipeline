@@ -48,6 +48,8 @@ from photutils.utils import circular_footprint
 from astropy.convolution import convolve, Gaussian2DKernel
 from reproject import reproject_adaptive
 import roman_datamodels as rdm
+import argparse
+
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
@@ -62,7 +64,6 @@ CONFIG = {
     "target_ra_deg": 158.7438,
     "target_dec_deg": -58.6254,
     "search_radius_deg": 0.5,
-    "cutout_size_px": 200,
     "roman_pixel_scale_arcsec": 0.11,
     # Roman filters to retrieve & align (short-to-long IR for dust penetration)
     "roman_filters": ["F106", "F184", "F213"],
@@ -85,6 +86,16 @@ CONFIG = {
     # Output directory
     "output_dir": "roman_pixel_586797_outputs",
 }
+
+parser = argparse.ArgumentParser(description="Roman Carina Cutout Pipeline")
+parser.add_argument(
+    "--size",
+    type=int,    
+    default=CONFIG.get("cutout_size_px", 200),
+    help="Cutout width/height in pixels (default: 200)",
+)
+args, _ = parser.parse_known_args()
+CONFIG["cutout_size_px"] = args.size
 
 
 # ==============================================================================
