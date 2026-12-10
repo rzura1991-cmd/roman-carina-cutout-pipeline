@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "Roman Carina Cutout Pipeline"
+message: "If you use this software in your research, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: "Raul"
+    family-names: "Zura"
+repository-code: "https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline"
+url: "https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline"
+abstract: >-
+  An automated scientific data pipeline for retrieving, aligning, and extracting
+  multi-wavelength image cutouts from Nancy Grace Roman Space Telescope
+  Level 3 mosaic data in the Carina Nebula / Gum 31 region, paired with source
+  detection and photometric classification.
+keywords:
+  - roman-space-telescope
+  - astrophysics
+  - astronomy
+  - astropy
+  - photutils
+  - image-processing
+  - carina-nebula
+  - gum-31
+license: MIT
+version: 1.0.0
+date-released: 2026-12-10
+references:
+  - type: data
+    title: "Nancy Grace Roman Space Telescope Archive (MAST)"
+    authors:
+      - name: "Space Telescope Science Institute (STScI)"
+    url: "https://mast.stsci.edu/"
+  - type: data
+    title: "Gaia Data Release 3 (Gaia DR3)"
+    authors:
+      - name: "European Space Agency (ESA) / Gaia Collaboration"
+    url: "https://www.cosmos.esa.int/web/gaia/dr3"
