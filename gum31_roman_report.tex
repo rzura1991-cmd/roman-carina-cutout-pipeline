@@ -11,7 +11,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=0.75in, columnsep=0.22in]{geometry}
-\usepackage{microtype}
+%\usepackage{microtype} % Uncomment if microtype is installed in MiKTeX
 
 % --- Astrophysics Math, Units & Tables ---
 \usepackage{amsmath,amssymb}
@@ -103,11 +103,10 @@ Figure~\ref{fig:composite} illustrates the multi-band cutout comparison, highlig
 % --- FIGURE 1: 4-Panel Composite ---
 \begin{figure*}[t]
     \centering
-    % Place pixel_586797_multi_obs_composite.png in sample_outputs/ or same folder
     \IfFileExists{sample_outputs/pixel_586797_multi_obs_composite.png}{
         \includegraphics[width=0.92\textwidth]{sample_outputs/pixel_586797_multi_obs_composite.png}
     }{
-        \fbox{\parbox[c][2.6in][c]{0.88\textwidth}{\centering
+        \fbox{\parbox[c][2.4in][c]{0.88\textwidth}{\centering
             \textbf{[Figure 1 Placeholder: \texttt{sample\_outputs/pixel\_586797\_multi\_obs\_composite.png}]} \\[6pt]
             \small Copy \texttt{pixel\_586797\_multi\_obs\_composite.png} into \texttt{sample\_outputs/} and re-run \texttt{pdflatex} to render the 300-DPI 4-panel Roman comparison plot here.
         }}
@@ -119,12 +118,14 @@ Figure~\ref{fig:composite} illustrates the multi-band cutout comparison, highlig
 \subsection{Kinematic Confirmation with ESA Gaia DR3}
 Cross-matching our brightest F213 detections against ESA Gaia DR3 (\texttt{gaiadr3.gaia\_source}) within a $3.0''$ radius separates foreground disk stars from physical members of Gum 31 (Table~\ref{tab:gaia}). Three bright sources (\texttt{\#55}, \texttt{\#39}, and \texttt{\#12}) exhibit tightly clustered parallaxes of $\varpi = 0.362\text{--}0.378\text{ mas}$, corresponding to distances of $d = 1000/\varpi \approx 8{,}628\text{--}9{,}012\text{ ly}$ ($2.65\text{--}2.76\text{ kpc}$). Conversely, bright star \texttt{ID~\#23} ($\mathrm{F213} = 17.42\text{ mag}$) has no optical Gaia DR3 counterpart ($G > 21\text{ mag}$), implying strong localized dust extinction ($A_V > 3.5\text{ mag}$).
 
-% --- TABLE 1: Gaia DR3 Cross-Match ---
+% --- TABLE 1: Gaia DR3 Cross-Match (Scaled cleanly to \textwidth) ---
 \begin{table*}[t]
     \centering
     \caption{ESA Gaia DR3 Astrometric \& Distance Cross-Match for Brightest Roman F213 Detections}
     \label{tab:gaia}
-    \small
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \resizebox{\textwidth}{!}{%
     \begin{tabular}{c cc c c c c r l}
         \toprule
         \textbf{Roman ID} & \textbf{RA (J2000)} & \textbf{Dec (J2000)} & \textbf{F213} & \textbf{Gaia DR3 Source ID} & \textbf{Gaia $G$} & \textbf{Parallax $\varpi$} & \textbf{Est. Dist.} & \textbf{Physical Interpretation} \\
@@ -137,7 +138,8 @@ Cross-matching our brightest F213 detections against ESA Gaia DR3 (\texttt{gaiad
         \textbf{\#39} & 158.742398 & $-58.625701$ & 18.75 & 5351413256639398272 & 19.90 & 0.378 & $\sim 8{,}628$ & \textbf{Gum 31 cluster member} \\
         \textbf{\#12} & 158.738579 & $-58.625702$ & 19.58 & 5351411779170645760 & 19.25 & 0.370 & $\sim 8{,}812$ & \textbf{Gum 31 cluster member} \\
         \bottomrule
-    \end{tabular}
+    \end{tabular}%
+    }
 \end{table*}
 
 \subsection{Gaia-, Spitzer-, and WISE-Unseen Infrared Sources}
@@ -149,7 +151,7 @@ Running a $1.5''$ cone search in Gaia DR3 and a $3.0''$ cone search in NASA/IPAC
     \IfFileExists{sample_outputs/pixel_586797_gaia_unseen_finder.png}{
         \includegraphics[width=\columnwidth]{sample_outputs/pixel_586797_gaia_unseen_finder.png}
     }{
-        \fbox{\parbox[c][2.4in][c]{0.92\columnwidth}{\centering
+        \fbox{\parbox[c][2.2in][c]{0.92\columnwidth}{\centering
             \textbf{[Figure 2 Placeholder: \texttt{sample\_outputs/pixel\_586797\_gaia\_unseen\_finder.png}]} \\[6pt]
             \small Copy \texttt{pixel\_586797\_gaia\_unseen\_finder.png} into \texttt{sample\_outputs/} to display the F213 WCS finder chart.
         }}
@@ -158,12 +160,14 @@ Running a $1.5''$ cone search in Gaia DR3 and a $3.0''$ cone search in NASA/IPAC
     \label{fig:finder}
 \end{figure}
 
-% --- TABLE 2: 8 Gaia/Spitzer/WISE-Unseen Sources ---
+% --- TABLE 2: 8 Gaia/Spitzer/WISE-Unseen Sources (Scaled cleanly to \textwidth) ---
 \begin{table*}[t]
     \centering
     \caption{Catalog of Eight Gaia-, Spitzer/GLIMPSE-, and AllWISE-Unseen Infrared Candidates}
     \label{tab:unseen}
-    \small
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \resizebox{\textwidth}{!}{%
     \begin{tabular}{c cc cccc c l}
         \toprule
         \textbf{ID} & \textbf{RA (J2000)} & \textbf{Dec (J2000)} & \textbf{F106} & \textbf{F184} & \textbf{F213} & \textbf{$\mathrm{F106}-\mathrm{F213}$} & \textbf{FWHM} & \textbf{Spatial / Morphological Notes} \\
@@ -178,7 +182,8 @@ Running a $1.5''$ cone search in Gaia DR3 and a $3.0''$ cone search in NASA/IPAC
         \textbf{\#04} & 158.744311 & $-58.628110$ & 27.04 & 24.13 & 24.77 & $+2.27$ & 2.10 & Isolated \texttt{embedded\_protostar} candidate (South) \\
         \textbf{\#37} & 158.743793 & $-58.626473$ & 25.97 & 23.82 & 23.79 & $+2.17$ & 4.54 & Extended component of \texttt{\#36/\#37/\#11} group \\
         \bottomrule
-    \end{tabular}
+    \end{tabular}%
+    }
 \end{table*}
 
 % ==============================================================================
