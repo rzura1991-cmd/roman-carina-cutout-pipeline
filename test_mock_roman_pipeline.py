@@ -55,6 +55,18 @@ MOCK_CONFIG = {
     "output_dir": "./mock_roman_outputs",
 }
 
+def test_mock_roman_pipeline_custom_size(tmp_path):
+    """Verify mock pipeline runs cleanly with a custom cutout size."""
+    import subprocess
+    import sys
+
+    result = subprocess.run(
+        [sys.executable, "roman_pixel_pipeline2.py", "--size", "100"],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, f"Pipeline failed: {result.stderr}"
+
 
 def build_synthetic_wcs(ra_deg: float, dec_deg: float, size_px: int, scale_arcsec: float) -> WCS:
     """Create a 200x200 TAN WCS matching Roman's 0.11 arcsec/pixel plate scale."""
