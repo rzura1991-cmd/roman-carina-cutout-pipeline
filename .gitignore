@@ -36,3 +36,12 @@ mock_roman_outputs/
 Thumbs.db
 Desktop.ini
 .DS_Store
+Notes\
+Notebook\
+Updates\
+Zip file
+*.exe
+*.aux
+*.out
+Combined_sessions.md
+CITATION_vA.cff
