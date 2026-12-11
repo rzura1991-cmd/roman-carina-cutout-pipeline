@@ -2,7 +2,7 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Roman Pipeline Unit Tests](https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline/actions/workflows/test.yml/badge.svg)](https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline/actions/workflows/test.yml)
-[![Astropy](https://img.shields.io/badge/Astropy-Powered-FF5000?logo=astropy&logoColor=white)](https://www.astropy.org/)
+[[![GitHub release](https://img.shields.io/github/v/release/rzura1991-cmd/roman-carina-cutout-pipeline?color=blue&label=Release)](https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline/releases/latest)![Astropy](https://img.shields.io/badge/Astropy-Powered-FF5000?logo=astropy&logoColor=white)](https://www.astropy.org/)
 [![Archive: MAST](https://img.shields.io/badge/Archive-MAST%20%7C%20Roman%20L3-0B3D91)](https://mast.stsci.edu/)
 [![Cross-Match: Gaia DR3 & IRSA](https://img.shields.io/badge/Cross--Match-Gaia%20DR3%20%7C%20IRSA-2E8B57)](https://gea.esac.esa.int/archive/)
 
