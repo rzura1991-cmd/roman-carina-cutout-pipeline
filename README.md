@@ -1,4 +1,4 @@
-﻿# Roman Space Telescope WFI Near-Infrared Photometry & Cross-Match Pipeline (Carina Nebula / Gum 31)
+# Roman Space Telescope WFI Near-Infrared Photometry & Cross-Match Pipeline (Carina Nebula / Gum 31)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Roman Pipeline Unit Tests](https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline/actions/workflows/test.yml/badge.svg)](https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline/actions/workflows/test.yml)
@@ -31,8 +31,8 @@ A reproducible Python astrophysics pipeline for retrieving calibrated **Nancy Gr
 
 ## Key Scientific Findings
 
-1. **Cluster Membership Confirmed via ESA Gaia DR3:** Cross-matching the brightest `F213` detections within `3.0"` confirms three physical Gum 31 cluster stars (`#55`, `#39`, and `#12`) sharing parallaxes of `0.362â€“0.378 mas` (`~8,600â€“9,000 ly`), alongside bright star `#23` (`F213 = 17.42 mag`), which is completely obscured at optical wavelengths (`G > 21 mag`, $A_V > 3.5\text{ mag}$).
-2. **Eight Archive-Unseen Infrared Candidates:** Querying ESA Gaia DR3 (`1.5"` cone) and NASA/IPAC IRSA (`3.0"` cone across Spitzer/GLIMPSE and AllWISE) reveals **eight faint near-infrared sources** (`F213 = 22.83â€“24.77 AB mag`, including complete `F106` dropouts `#40` and `#36`) with zero prior optical or mid-infrared detections.
+1. **Cluster Membership Confirmed via ESA Gaia DR3:** Cross-matching the brightest `F213` detections within `3.0"` confirms three physical Gum 31 cluster stars (`#55`, `#39`, and `#12`) sharing parallaxes of `0.362-0.378 mas` (`~8,600-9,000 ly`), alongside bright star `#23` (`F213 = 17.42 mag`), which is completely obscured at optical wavelengths (`G > 21 mag`, $A_V > 3.5\text{ mag}$).
+2. **Eight Archive-Unseen Infrared Candidates:** Querying ESA Gaia DR3 (`1.5"` cone) and NASA/IPAC IRSA (`3.0"` cone across Spitzer/GLIMPSE and AllWISE) reveals **eight faint near-infrared sources** (`F213 = 22.83-24.77 AB mag`, including complete `F106` dropouts `#40` and `#36`) with zero prior optical or mid-infrared detections.
 3. **Compact Southern Sub-Grouping:** Sources `#36`, `#37`, and `#11` form a tight `~2"` (`~5,300 AU` at Gum 31's distance) infrared grouping embedded inside a dark dust lane.
 
 For full astrometric and photometric tables, see [`gum31_roman_report.md`](gum31_roman_report.md) and the LaTeX preprint template [`gum31_roman_report.tex`](gum31_roman_report.tex).
@@ -43,18 +43,18 @@ For full astrometric and photometric tables, see [`gum31_roman_report.md`](gum31
 
 ```text
 roman-carina-cutout-pipeline/
-â”œâ”€â”€ roman_pixel_pipeline2.py      # MAST query, Cutout2D, reproject, Background2D & Kron photometry
-â”œâ”€â”€ crossmatch.py                 # ESA Gaia DR3 TAP cone search & parallax distance estimation
-â”œâ”€â”€ finder_and_ir_check.py        # Spitzer/GLIMPSE & AllWISE IRSA check + WCS finder chart
-â”œâ”€â”€ test_mock_roman_pipeline.py   # Offline unit test suite using synthetic ASDF/FITS cutouts
-â”œâ”€â”€ requirements.txt              # Pinned Python dependencies
-â”œâ”€â”€ references.bib                # NASA ADS BibTeX entries (Roman WFI, Gaia DR3, Astropy, Photutils)
-â”œâ”€â”€ gum31_roman_report.md         # Full scientific write-up and photometric catalog tables
-â”œâ”€â”€ gum31_roman_report.tex        # Ready-to-compile AASTeX / LaTeX two-column preprint
-â”œâ”€â”€ gum31_roman_report.pdf        # Compiled PDF preprint report
-â””â”€â”€ sample_outputs/               # Generated PNG figures and CSV catalogs
-    â”œâ”€â”€ pixel_586797_multi_obs_composite.png
-    â””â”€â”€ pixel_586797_gaia_unseen_finder.png
+|-- roman_pixel_pipeline2.py      # MAST query, Cutout2D, reproject, Background2D & Kron photometry
+|-- crossmatch.py                 # ESA Gaia DR3 TAP cone search & parallax distance estimation
+|-- finder_and_ir_check.py        # Spitzer/GLIMPSE & AllWISE IRSA check + WCS finder chart
+|-- test_mock_roman_pipeline.py   # Offline unit test suite using synthetic ASDF/FITS cutouts
+|-- requirements.txt              # Pinned Python dependencies
+|-- references.bib                # NASA ADS BibTeX entries (Roman WFI, Gaia DR3, Astropy, Photutils)
+|-- gum31_roman_report.md         # Full scientific write-up and photometric catalog tables
+|-- gum31_roman_report.tex        # Ready-to-compile AASTeX / LaTeX two-column preprint
+|-- gum31_roman_report.pdf        # Compiled PDF preprint report
+`-- sample_outputs/               # Generated PNG figures and CSV catalogs
+    |-- pixel_586797_multi_obs_composite.png
+    `-- pixel_586797_gaia_unseen_finder.png
 ```
 
 ---
