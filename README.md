@@ -104,3 +104,13 @@ python test_mock_roman_pipeline.py
 * **ESA Gaia DR3:** Astrometric parallaxes and $G$-band photometry from the European Space Agency Gaia Archive (`gaiadr3.gaia_source`).
 * **NASA/IPAC IRSA:** Mid-infrared cross-matching against Spitzer/GLIMPSE and AllWISE catalogs.
 * **Core Libraries:** `astropy`, `roman_datamodels`, `gwcs`, `reproject`, `photutils`, `astroquery`, `numpy`, and `matplotlib`.
+
+## 📚 Project Documentation & Guides
+
+Complete technical documentation, pipeline walkthroughs, and automation guides are organized inside [`docs/`](docs/):
+
+| Guide | Folder | Contents |
+| :--- | :--- | :--- |
+| **Roman Space Telescope Master Book — Volume I** | [`docs/volume-1/`](docs/volume-1/) | Roman data levels (`L0–L5`), WCS, coronagraphy, and Carina Nebula photometry (`PDF`, `MD`, `IPYNB`) |
+| **Roman Space Telescope Master Book — Volume II** | [`docs/volume-2/`](docs/volume-2/) | Git workflows, CI/CD, scientific LaTeX reporting, and PowerShell automation (`PDF`, `MD`, `IPYNB`) |
+| **Merging Markdown Files with PowerShell** | [`docs/merging-files-powershell-guide/`](docs/merging-files-powershell-guide/) | UTF-8 file concatenation recipes, `-Raw` spacing rules, and reusable snippets (`PDF`, `MD`, `IPYNB`) |
