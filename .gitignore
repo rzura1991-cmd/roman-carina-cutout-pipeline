@@ -89,3 +89,7 @@ Session*.md
 Merging_Files_PowerShell_Guide/
 Volume I/
 Volume II/
+
+run_*_manifest.json
+
+verified_run_*.log
