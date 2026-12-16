@@ -93,3 +93,5 @@ Volume II/
 run_*_manifest.json
 
 verified_run_*.log
+
+scheduled_preflight.log
