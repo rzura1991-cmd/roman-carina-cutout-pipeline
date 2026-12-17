@@ -42,25 +42,28 @@ For full astrometric and photometric tables, see [`gum31_roman_report.md`](gum31
 
 ```text
 roman-carina-cutout-pipeline/
-|-- roman_pixel_pipeline2.py      # MAST query, Cutout2D, reproject, Background2D & Kron photometry
-|-- crossmatch.py                 # ESA Gaia DR3 TAP cone search & parallax distance estimation
-|-- finder_and_ir_check.py        # Spitzer/GLIMPSE & AllWISE IRSA check + WCS finder chart
-|-- test_mock_roman_pipeline.py   # Offline unit test suite using synthetic ASDF/FITS cutouts
-|-- requirements.txt              # Pinned Python dependencies
-|-- references.bib                # NASA ADS BibTeX entries (Roman WFI, Gaia DR3, Astropy, Photutils)
-|-- gum31_roman_report.md         # Full scientific write-up and photometric catalog tables
-|-- gum31_roman_report.tex        # Ready-to-compile AASTeX / LaTeX two-column preprint
-|-- gum31_roman_report.pdf        # Compiled PDF preprint report
-`-- sample_outputs/               # Generated PNG figures and CSV catalogs
-    |-- pixel_586797_multi_obs_composite.png
-    `-- pixel_586797_gaia_unseen_finder.png
+├── .github/
+│   ├── release.yml                       # Categorized GitHub Release notes configuration
+│   └── workflows/
+│       ├── test.yml                      # Automated Python unit tests
+│       └── build-latex.yml               # Compiles AASTeX PDF + arXiv ZIP & publishes v* releases
+├── roman_pixel_pipeline2.py              # MAST query, Cutout2D, reproject, Background2D & Kron photometry
+├── crossmatch.py                         # ESA Gaia DR3 TAP cone search & parallax distance estimation
+├── finder_and_ir_check.py                # Spitzer/GLIMPSE & AllWISE IRSA check + WCS finder chart
+├── test_mock_roman_pipeline.py           # Offline unit test suite using synthetic ASDF/FITS cutouts
+├── requirements.txt                      # Pinned Python dependencies
+├── build_aas_paper.ps1                   # Local 4-pass AASTeX + BibTeX + -EmbedBbl arXiv packager
+├── gum31_roman_aas.tex                   # Official AASTeX v7.0.1 two-column manuscript
+├── gum31_roman_report.md                 # Full scientific write-up and photometric catalog tables
+├── references.bib                        # NASA ADS BibTeX entries (Roman WFI, Gaia DR3, GLIMPSE, WISE, Astropy)
+├── CITATION.cff                          # GitHub & Zenodo software citation metadata
+├── .zenodo.json                          # Custom Zenodo community, keywords & related identifiers
+└── sample_outputs/                       # Generated PNG figures and CSV catalogs
+    ├── pixel_586797_multi_obs_composite.png
+    └── pixel_586797_gaia_unseen_finder.png
 ```
 
-
-roman-carina-cutout-pipeline/
-
-
-
+---
 
 ## Quickstart (Windows PowerShell)
 
