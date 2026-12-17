@@ -22,8 +22,8 @@ keywords:
   - carina-nebula
   - gum-31
 license: MIT
-version: 1.0.0
-date-released: 2026-12-10
+version: 1.0.1
+date-released: 2026-12-17
 references:
   - type: data
     title: "Nancy Grace Roman Space Telescope Archive (MAST)"
