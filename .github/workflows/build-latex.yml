@@ -58,6 +58,7 @@ jobs:
         working-directory: ${{ steps.find_tex.outputs.tex_dir }}
         run: |
           BASE="${{ steps.find_tex.outputs.tex_base }}"
+          bibtex "$BASE" || true
           python3 - << 'EOF'
           import os, re
 
