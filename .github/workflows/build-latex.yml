@@ -1,8 +1,10 @@
-name: Build AAS LaTeX Manuscript
+name: Build & Release AAS LaTeX Manuscript
 
 on:
   push:
     branches: [ main ]
+    tags:
+      - 'v*'
     paths:
       - '**.tex'
       - '**.bib'
@@ -17,11 +19,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  build-pdf:
-    name: Compile AASTeX v6.3.1 PDF
+  build-and-release:
+    name: Compile AASTeX v6.3.1 PDF & arXiv Bundle
     runs-on: ubuntu-latest
 
     steps:
@@ -32,13 +34,18 @@ jobs:
         id: find_tex
         run: |
           if [ -f "gum31_roman_aas.tex" ]; then
-            echo "tex_file=gum31_roman_aas.tex" >> "$GITHUB_OUTPUT"
+            TEX_PATH="gum31_roman_aas.tex"
           elif [ -f "docs/gum31_roman_aas.tex" ]; then
-            echo "tex_file=docs/gum31_roman_aas.tex" >> "$GITHUB_OUTPUT"
+            TEX_PATH="docs/gum31_roman_aas.tex"
           else
             FOUND=$(find . -maxdepth 3 -name "*roman*.tex" | head -n 1)
-            echo "tex_file=${FOUND#./}" >> "$GITHUB_OUTPUT"
+            TEX_PATH="${FOUND#./}"
           fi
+          TEX_DIR=$(dirname "$TEX_PATH")
+          TEX_BASE=$(basename "$TEX_PATH" .tex)
+          echo "tex_file=$TEX_PATH" >> "$GITHUB_OUTPUT"
+          echo "tex_dir=$TEX_DIR" >> "$GITHUB_OUTPUT"
+          echo "tex_base=$TEX_BASE" >> "$GITHUB_OUTPUT"
 
       - name: Compile AASTeX PDF with BibTeX
         uses: xu-cheng/latex-action@v3
@@ -47,11 +54,51 @@ jobs:
           latexmk_use_lualatex: false
           args: -pdf -bibtex -interaction=nonstopmode -halt-on-error
 
-      - name: Upload compiled AAS PDF artifact
+      - name: Build self-contained arXiv .tex and submission ZIP
+        working-directory: ${{ steps.find_tex.outputs.tex_dir }}
+        run: |
+          BASE="${{ steps.find_tex.outputs.tex_base }}"
+          python3 - << 'EOF'
+          import os, re
+
+          base = os.environ["BASE"]
+          with open(f"{base}.tex", "r", encoding="utf-8") as f:
+              tex = f.read()
+          with open(f"{base}.bbl", "r", encoding="utf-8") as f:
+              bbl = f.read().rstrip()
+
+          pattern = r'(?s)\\bibliography\{[^}]+\}\s*(?:\\bibliographystyle\{[^}]+\})?|\\bibliographystyle\{[^}]+\}\s*\\bibliography\{[^}]+\}'
+          standalone = re.sub(pattern, lambda _: bbl, tex, count=1)
+
+          with open(f"{base}_arxiv.tex", "w", encoding="utf-8") as f:
+              f.write(standalone)
+          EOF
+
+          mkdir -p _arxiv_stage
+          cp "${BASE}_arxiv.tex" _arxiv_stage/
+          if [ -d "sample_outputs" ]; then
+            mkdir -p _arxiv_stage/sample_outputs
+            find sample_outputs -maxdepth 2 \( -name "*.png" -o -name "*.jpg" -o -name "*.pdf" -o -name "*.eps" \) -exec cp {} _arxiv_stage/sample_outputs/ \;
+          fi
+          (cd _arxiv_stage && zip -r "../${BASE}_arxiv_bundle.zip" .)
+          rm -rf _arxiv_stage
+        env:
+          BASE: ${{ steps.find_tex.outputs.tex_base }}
+
+      - name: Upload compiled AAS PDF & arXiv bundle artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: gum31-roman-aas-pdf
+          name: gum31-roman-aas-release-assets
           path: |
-            **/*.pdf
-            !**/*_arxiv.pdf
+            ${{ steps.find_tex.outputs.tex_dir }}/${{ steps.find_tex.outputs.tex_base }}.pdf
+            ${{ steps.find_tex.outputs.tex_dir }}/${{ steps.find_tex.outputs.tex_base }}_arxiv_bundle.zip
           retention-days: 30
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            ${{ steps.find_tex.outputs.tex_dir }}/${{ steps.find_tex.outputs.tex_base }}.pdf
+            ${{ steps.find_tex.outputs.tex_dir }}/${{ steps.find_tex.outputs.tex_base }}_arxiv_bundle.zip
