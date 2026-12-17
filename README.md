@@ -1,13 +1,13 @@
 # Roman Space Telescope WFI Near-Infrared Photometry & Cross-Match Pipeline (Carina Nebula / Gum 31)
 
-[![Python 3.10+](https://shields.io)](https://python.org)
-[![Roman Pipeline Unit Tests](https://github.com)](https://github.com)
-[![Build & Release AAS LaTeX Manuscript](https://github.com)](https://github.com)
-[![GitHub Release](https://shields.io)](https://github.com)
+[![Python 3.10+](https://shields.io/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://python.org)
+[![Roman Pipeline Unit Tests](https://github.com/actions/workflows/test.yml/badge.svg)](https://github.com/actions/workflows/test.yml)
+[![Build & Release AAS LaTeX Manuscript](https://github.com/actions/workflows/build-latex.yml/badge.svg)](https://github.com/actions/workflows/build-latex.yml)
+[![GitHub Release](https://shields.io)](https://github.com/releases/latest)
 [![DOI](https://zenodo.org)](https://doi.org)
-[![Astropy](https://shields.io)](https://astropy.org)
-[![Archive: MAST](https://shields.io)](https://stsci.edu)
-[![Cross-Match: Gaia DR3 & IRSA](https://shields.io)](https://esa.int)
+[![Astropy](https://shields.io/Astropy-Powered-FF5000?logo=astropy&logoColor=white)](https://astropy.org)
+[![Archive: MAST](https://shields.io/Archive-MAST%20%7C%20Roman%20L3-0B3D91)](https://stsci.edu)
+[![Cross-Match: Gaia DR3 & IRSA](https://shields.io/Cross--Match-Gaia%20DR3%20%7C%20IRSA-2E8B57)](https://esa.int)
 
 A reproducible Python astrophysics pipeline for retrieving calibrated **Nancy Grace Roman Space Telescope Wide Field Instrument (WFI)** Level 3 mosaic cutouts (`_coadd.asdf`), performing multi-band WCS alignment, 2D nebular background subtraction, forced Kron AB-magnitude photometry, and multi-archive cross-matching against **ESA Gaia DR3** and **NASA/IPAC IRSA** (Spitzer/GLIMPSE & AllWISE).
 
