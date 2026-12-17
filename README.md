@@ -1,9 +1,9 @@
 # Roman Space Telescope WFI Near-Infrared Photometry & Cross-Match Pipeline (Carina Nebula / Gum 31)
 
 [![Python 3.10+](https://shields.io/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://python.org)
-[![Roman Pipeline Unit Tests](https://github.com/actions/workflows/test.yml/badge.svg)](https://github.com/actions/workflows/test.yml)
-[![Build & Release AAS LaTeX Manuscript](https://github.com/actions/workflows/build-latex.yml/badge.svg)](https://github.com/actions/workflows/build-latex.yml)
-[![GitHub Release](https://shields.io)](https://github.com/releases/latest)
+[![Roman Pipeline Unit Tests](https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline/actions/workflows/test.yml/badge.svg)](https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline/actions/workflows/test.yml)
+[![Build & Release AAS LaTeX Manuscript](https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline/actions/workflows/build-latex.yml/badge.svg)](https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline/actions/workflows/build-latex.yml)
+[![GitHub Release](=blue&label=Release)](https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline/releases/latest)
 [![DOI](https://zenodo.org)](https://doi.org)
 [![Astropy](https://shields.io/Astropy-Powered-FF5000?logo=astropy&logoColor=white)](https://astropy.org)
 [![Archive: MAST](https://shields.io/Archive-MAST%20%7C%20Roman%20L3-0B3D91)](https://stsci.edu)
@@ -58,23 +58,6 @@ roman-carina-cutout-pipeline/
 
 
 roman-carina-cutout-pipeline/
-├── .github/
-│   ├── release.yml                       # Categorized GitHub Release notes configuration
-│   └── workflows/
-│       ├── test.yml                      # Automated Python unit tests
-│       └── build-latex.yml               # Compiles AASTeX PDF + arXiv ZIP & publishes v* releases
-├── roman_pixel_pipeline2.py              # MAST query, Cutout2D, reproject, Background2D & Kron photometry
-├── crossmatch.py                         # ESA Gaia DR3 TAP cone search & parallax distance estimation
-├── finder_and_ir_check.py                # Spitzer/GLIMPSE & AllWISE IRSA check + WCS finder chart
-├── test_mock_roman_pipeline.py           # Offline unit test suite using synthetic ASDF/FITS cutouts
-├── build_aas_paper.ps1                   # Local 4-pass AASTeX + BibTeX + -EmbedBbl arXiv packager
-├── gum31_roman_aas.tex                   # Official AASTeX v7.0.1 two-column manuscript
-├── references.bib                        # NASA ADS BibTeX entries (Roman WFI, Gaia DR3, GLIMPSE, WISE, Astropy)
-├── CITATION.cff                          # GitHub & Zenodo software citation metadata
-├── .zenodo.json                          # Custom Zenodo community, keywords & related identifiers
-└── sample_outputs/                       # Generated PNG figures and CSV catalogs
-    ├── pixel_586797_multi_obs_composite.png
-    └── pixel_586797_gaia_unseen_finder.png
 
 
 
