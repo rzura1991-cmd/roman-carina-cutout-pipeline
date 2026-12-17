@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   build-and-release:
-    name: Compile AASTeX v6.3.1 PDF & arXiv Bundle
+    name: Compile AASTeX PDF & arXiv Bundle
     runs-on: ubuntu-latest
 
     steps:
@@ -47,25 +47,28 @@ jobs:
           echo "tex_dir=$TEX_DIR" >> "$GITHUB_OUTPUT"
           echo "tex_base=$TEX_BASE" >> "$GITHUB_OUTPUT"
 
-      - name: Compile AASTeX PDF with BibTeX
+      - name: Compile AASTeX PDF with BibTeX & Embed .bbl
         uses: xu-cheng/latex-action@v3
         with:
           root_file: ${{ steps.find_tex.outputs.tex_file }}
           latexmk_use_lualatex: false
           args: -pdf -bibtex -interaction=nonstopmode -halt-on-error
+          post_compile: |
+            BASE="${{ steps.find_tex.outputs.tex_base }}"
+            bibtex "$BASE" || true
+            cp "${BASE}.bbl" "${BASE}.bbl.saved"
 
-      - name: Build self-contained arXiv .tex and submission ZIP
+      - name: Package self-contained arXiv .tex and submission ZIP
         working-directory: ${{ steps.find_tex.outputs.tex_dir }}
         run: |
           BASE="${{ steps.find_tex.outputs.tex_base }}"
-          bibtex "$BASE" || true
           python3 - << 'EOF'
           import os, re
 
           base = os.environ["BASE"]
           with open(f"{base}.tex", "r", encoding="utf-8") as f:
               tex = f.read()
-          with open(f"{base}.bbl", "r", encoding="utf-8") as f:
+          with open(f"{base}.bbl.saved", "r", encoding="utf-8") as f:
               bbl = f.read().rstrip()
 
           pattern = r'(?s)\\bibliography\{[^}]+\}\s*(?:\\bibliographystyle\{[^}]+\})?|\\bibliographystyle\{[^}]+\}\s*\\bibliography\{[^}]+\}'
@@ -75,6 +78,7 @@ jobs:
               f.write(standalone)
           EOF
 
+          rm -f "${BASE}.bbl.saved"
           mkdir -p _arxiv_stage
           cp "${BASE}_arxiv.tex" _arxiv_stage/
           if [ -d "sample_outputs" ]; then
