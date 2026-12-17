@@ -1,0 +1,19 @@
+manuscript:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**.tex'
+          - '**.bib'
+          - 'README.md'
+
+pipeline:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**.py'
+          - '**.ps1'
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/**'
+          - 'CITATION.cff'
+          - '.zenodo.json'

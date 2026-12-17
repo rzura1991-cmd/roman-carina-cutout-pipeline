@@ -1,0 +1,28 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+      - duplicate
+    authors:
+      - dependabot
+
+  categories:
+    - title: "📄 Manuscript & LaTeX Updates"
+      labels:
+        - manuscript
+        - latex
+        - documentation
+    - title: "🔭 Photometry & Cross-Match Pipeline"
+      labels:
+        - pipeline
+        - photometry
+        - bug
+        - enhancement
+    - title: "⚙️ CI/CD, Zenodo & Build Automation"
+      labels:
+        - ci
+        - release
+        - dependencies
+    - title: "Other Changes"
+      labels:
+        - "*"
