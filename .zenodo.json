@@ -4,7 +4,8 @@
   "description": "<p>Reproducible Python, PowerShell, and AASTeX v6.3.1 pipeline for multi-band near-infrared cutout extraction, forced Kron AB-magnitude photometry, and ESA Gaia DR3 / Spitzer GLIMPSE / AllWISE cross-matching of Nancy Grace Roman Space Telescope Wide Field Instrument (WFI) Adopt-a-Pixel #586797 (sky-cell tile <code>160m57x30y41</code>) in the Carina Nebula / Gum 31 (NGC 3324) star-forming complex.</p>",
   "creators": [
     {
-      "name": "Zura, Raul"
+      "name": "Zura, Raul",
+      "orcid": "0009-0007-8806-8710"
     }
   ],
   "license": "MIT",

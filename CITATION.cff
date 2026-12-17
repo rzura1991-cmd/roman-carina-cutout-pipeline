@@ -5,6 +5,7 @@ type: software
 authors:
   - given-names: "Raul"
     family-names: "Zura"
+    orcid: "https://orcid.org"
 repository-code: "https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline"
 url: "https://github.com/rzura1991-cmd/roman-carina-cutout-pipeline"
 abstract: >-
