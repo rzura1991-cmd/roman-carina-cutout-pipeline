@@ -16,6 +16,12 @@ A reproducible Python astrophysics pipeline for retrieving calibrated **Nancy Gr
 * **arXiv Submission Bundle (`gum31_roman_aas_arxiv_bundle.zip`):** [Download Latest arXiv ZIP](https://github.com) *(standalone `*_arxiv.tex` with embedded `.bbl` references + 300-DPI figures)*
 * **Zenodo Archive (`10.5281/zenodo.25319472`):** [View Permanent Citable Record](https://doi.org)
 
+### Latest Compiled Manuscript & arXiv Submission Bundle
+
+* **AAS Manuscript PDF (`gum31_roman_aas.pdf`):** [Download Latest Release PDF](https://github.com)
+* **arXiv Submission Bundle (`gum31_roman_aas_arxiv_bundle.zip`):** [Download Latest arXiv ZIP](https://github.com) *(standalone `*_arxiv.tex` with embedded `.bbl` references + 300-DPI figures)*
+* **Zenodo Archive (`10.5281/zenodo.25319472`):** [View Permanent Citable Record](https://doi.org)
+
 ---
 
 ## Multi-Band Cutout & Finder Preview
@@ -23,6 +29,12 @@ A reproducible Python astrophysics pipeline for retrieving calibrated **Nancy Gr
 | 4-Panel Roman WFI Cutout (`F106` / `F184` / `F213` / `RGB`) | `F213` WCS Finder Chart (Gaia/Spitzer/WISE-Unseen Sources) |
 | :---: | :---: |
 | ![Multi-Observatory Composite](sample_outputs/pixel_586797_multi_obs_composite.png) | ![Gaia-Unseen Finder Chart](sample_outputs/pixel_586797_gaia_unseen_finder.png) |
+
+### Latest Compiled Manuscript & arXiv Submission Bundle
+
+* **AAS Manuscript PDF (`gum31_roman_aas.pdf`):** [Download Latest Release PDF](https://github.com)
+* **arXiv Submission Bundle (`gum31_roman_aas_arxiv_bundle.zip`):** [Download Latest arXiv ZIP](https://github.com) *(standalone `*_arxiv.tex` with embedded `.bbl` references + 300-DPI figures)*
+* **Zenodo Archive (`10.5281/zenodo.25319472`):** [View Permanent Citable Record](https://doi.org)
 
 ---
 
@@ -35,6 +47,12 @@ A reproducible Python astrophysics pipeline for retrieving calibrated **Nancy Gr
 * **Filters Analyzed:** `F106` (`1.06 Ã‚Âµm`), `F184` (`1.84 Ã‚Âµm`), and `F213` (`2.13 Ã‚Âµm`)
 * **Cutout Dimensions:** `200 Ãƒ— 200 pixels` (`22.0" Ãƒ— 22.0"` at `0.11"/pixel`)
 
+### Latest Compiled Manuscript & arXiv Submission Bundle
+
+* **AAS Manuscript PDF (`gum31_roman_aas.pdf`):** [Download Latest Release PDF](https://github.com)
+* **arXiv Submission Bundle (`gum31_roman_aas_arxiv_bundle.zip`):** [Download Latest arXiv ZIP](https://github.com) *(standalone `*_arxiv.tex` with embedded `.bbl` references + 300-DPI figures)*
+* **Zenodo Archive (`10.5281/zenodo.25319472`):** [View Permanent Citable Record](https://doi.org)
+
 ---
 
 ## Key Scientific Findings
@@ -44,6 +62,12 @@ A reproducible Python astrophysics pipeline for retrieving calibrated **Nancy Gr
 3. **Compact Southern Sub-Grouping:** Sources `#36`, `#37`, and `#11` form a tight `~2"` (`~5,300 AU` at Gum 31's distance) infrared grouping embedded inside a dark dust lane.
 
 For full astrometric and photometric tables, see [`gum31_roman_report.md`](gum31_roman_report.md) and the LaTeX preprint template [`gum31_roman_report.tex`](gum31_roman_report.tex).
+
+### Latest Compiled Manuscript & arXiv Submission Bundle
+
+* **AAS Manuscript PDF (`gum31_roman_aas.pdf`):** [Download Latest Release PDF](https://github.com)
+* **arXiv Submission Bundle (`gum31_roman_aas_arxiv_bundle.zip`):** [Download Latest arXiv ZIP](https://github.com) *(standalone `*_arxiv.tex` with embedded `.bbl` references + 300-DPI figures)*
+* **Zenodo Archive (`10.5281/zenodo.25319472`):** [View Permanent Citable Record](https://doi.org)
 
 ---
 
@@ -87,6 +111,12 @@ roman-carina-cutout-pipeline/
 
 
 
+### Latest Compiled Manuscript & arXiv Submission Bundle
+
+* **AAS Manuscript PDF (`gum31_roman_aas.pdf`):** [Download Latest Release PDF](https://github.com)
+* **arXiv Submission Bundle (`gum31_roman_aas_arxiv_bundle.zip`):** [Download Latest arXiv ZIP](https://github.com) *(standalone `*_arxiv.tex` with embedded `.bbl` references + 300-DPI figures)*
+* **Zenodo Archive (`10.5281/zenodo.25319472`):** [View Permanent Citable Record](https://doi.org)
+
 ---
 
 ## Quickstart (Windows PowerShell)
@@ -123,6 +153,12 @@ python test_mock_roman_pipeline.py
 .\build_aas_paper.ps1 -TexFile "gum31_roman_aas.tex" -EmbedBbl -CleanAux
 ```
 
+### Latest Compiled Manuscript & arXiv Submission Bundle
+
+* **AAS Manuscript PDF (`gum31_roman_aas.pdf`):** [Download Latest Release PDF](https://github.com)
+* **arXiv Submission Bundle (`gum31_roman_aas_arxiv_bundle.zip`):** [Download Latest arXiv ZIP](https://github.com) *(standalone `*_arxiv.tex` with embedded `.bbl` references + 300-DPI figures)*
+* **Zenodo Archive (`10.5281/zenodo.25319472`):** [View Permanent Citable Record](https://doi.org)
+
 ---
 
 ## Methodology Overview
@@ -130,6 +166,12 @@ python test_mock_roman_pipeline.py
 * **Tile Discovery:** Queries MAST for Level 3 `_coadd.asdf` mosaics overlapping `(158.7438Ã‚°, -58.6254Ã‚°)` and validates footprint coverage using spherical `s_region` polygons and `gwcs` bounding boxes.
 * **Alignment & Background Modeling:** Resamples `200 Ãƒ— 200 px` cutouts onto a shared tangent-plane WCS (`reproject_adaptive`) and models diffuse H II gas emission using `photutils.background.Background2D`.
 * **Detection & AB Calibration:** Extracts sources from an inverse-variance weighted `F184 + F213` stack (`SNR >= 2.6`, `N_pix >= 8`) and converts surface brightness ($\mathrm{MJy\,sr^{-1}}$) inside Kron apertures into AB magnitudes via $m_{\mathrm{AB}} = -2.5 \log_{10}(F_\nu / 1\,\mathrm{Jy}) + 8.90$.
+
+### Latest Compiled Manuscript & arXiv Submission Bundle
+
+* **AAS Manuscript PDF (`gum31_roman_aas.pdf`):** [Download Latest Release PDF](https://github.com)
+* **arXiv Submission Bundle (`gum31_roman_aas_arxiv_bundle.zip`):** [Download Latest arXiv ZIP](https://github.com) *(standalone `*_arxiv.tex` with embedded `.bbl` references + 300-DPI figures)*
+* **Zenodo Archive (`10.5281/zenodo.25319472`):** [View Permanent Citable Record](https://doi.org)
 
 ---
 
