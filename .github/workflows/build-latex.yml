@@ -23,6 +23,11 @@ permissions:
 
 jobs:
   build-and-release:
+    name: Stamp release tag onto title page
+      if: startsWith(github.ref, 'refs/tags/v')
+      run: |
+          TAG_NAME="${GITHUB_REF_NAME}"
+          sed -i "s/\\\\reportnum{Release [^}]*}/\\\\reportnum{Release ${TAG_NAME}}/" "${{ steps.find_tex.outputs.tex_file }}"
     name: Compile AASTeX PDF & arXiv Bundle
     runs-on: ubuntu-latest
 
