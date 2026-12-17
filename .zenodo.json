@@ -1,0 +1,49 @@
+{
+  "title": "Multi-Observatory Near-Infrared Photometry and Archival Cross-Matching in Carina Nebula / Gum 31 (Roman WFI Pixel #586797)",
+  "upload_type": "software",
+  "description": "<p>Reproducible Python, PowerShell, and AASTeX v6.3.1 pipeline for multi-band near-infrared cutout extraction, forced Kron AB-magnitude photometry, and ESA Gaia DR3 / Spitzer GLIMPSE / AllWISE cross-matching of Nancy Grace Roman Space Telescope Wide Field Instrument (WFI) Adopt-a-Pixel #586797 (sky-cell tile <code>160m57x30y41</code>) in the Carina Nebula / Gum 31 (NGC 3324) star-forming complex.</p>",
+  "creators": [
+    {
+      "name": "Zura, Raul"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "Nancy Grace Roman Space Telescope",
+    "Wide Field Instrument",
+    "Carina Nebula",
+    "Gum 31",
+    "NGC 3324",
+    "Near-infrared photometry",
+    "Astropy",
+    "Photutils",
+    "Gaia DR3",
+    "AASTeX"
+  ],
+  "communities": [
+    {
+      "identifier": "astronomy"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://github.com",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1051/0004-6361/202243940",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.3847/1538-4357/ac7c74",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}
