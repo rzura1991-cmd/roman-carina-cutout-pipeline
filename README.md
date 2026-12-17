@@ -24,7 +24,7 @@ A reproducible Python astrophysics pipeline for retrieving calibrated **Nancy Gr
 * **Target Coordinates (J2000):** `RA = 158.7438Ã‚°`, `Dec = -58.6254Ã‚°`
 * **Mosaic Reference:** Roman Adopt-a-Pixel ID `#586797` (Mosaic pixel `x = 31396, y = 13917`)
 * **Roman Level 3 Sky-Cell Tile:** `160m57x30y41` (`_coadd.asdf`)
-* **Filters Analyzed:** `F106` (`1.06 Ã‚Âµm`), `F184` (`1.84 Ã‚Âµm`), and `F213` (`2.13 Ã‚Âµm`)
+* **Filters Analyzed:** `F106` (`1.06 Ã‚μm`), `F184` (`1.84 Ã‚μm`), and `F213` (`2.13 Ã‚μm`)
 * **Cutout Dimensions:** `200 Ãƒ— 200 pixels` (`22.0" Ãƒ— 22.0"` at `0.11"/pixel`)
 
 
