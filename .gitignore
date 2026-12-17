@@ -120,6 +120,9 @@ scheduled_preflight.log
 _arxiv_stage/
 _arxiv_stage_tmp/
 
+# --- Local Preview & Scratch Files ---
+*_preview.md
+
 # --- Sensitive & Local Scratch Files (Never Commit) ---
 github-recovery-codes.txt
 Non-repository-related MD files/
