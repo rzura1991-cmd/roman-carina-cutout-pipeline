@@ -1,0 +1,57 @@
+name: Build AAS LaTeX Manuscript
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.tex'
+      - '**.bib'
+      - 'sample_outputs/**'
+      - '.github/workflows/build-latex.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '**.tex'
+      - '**.bib'
+      - 'sample_outputs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-pdf:
+    name: Compile AASTeX v6.3.1 PDF
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate LaTeX manuscript
+        id: find_tex
+        run: |
+          if [ -f "gum31_roman_aas.tex" ]; then
+            echo "tex_file=gum31_roman_aas.tex" >> "$GITHUB_OUTPUT"
+          elif [ -f "docs/gum31_roman_aas.tex" ]; then
+            echo "tex_file=docs/gum31_roman_aas.tex" >> "$GITHUB_OUTPUT"
+          else
+            FOUND=$(find . -maxdepth 3 -name "*roman*.tex" | head -n 1)
+            echo "tex_file=${FOUND#./}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Compile AASTeX PDF with BibTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: ${{ steps.find_tex.outputs.tex_file }}
+          latexmk_use_lualatex: false
+          args: -pdf -bibtex -interaction=nonstopmode -halt-on-error
+
+      - name: Upload compiled AAS PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gum31-roman-aas-pdf
+          path: |
+            **/*.pdf
+            !**/*_arxiv.pdf
+          retention-days: 30
