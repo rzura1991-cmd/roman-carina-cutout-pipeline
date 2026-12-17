@@ -21,11 +21,11 @@ A reproducible Python astrophysics pipeline for retrieving calibrated **Nancy Gr
 ## Target Field & Observational Summary
 
 * **Complex / Region:** Gum 31 / NGC 3324 (Carina Nebula Star-Forming Complex)
-* **Target Coordinates (J2000):** `RA = 158.7438Â°`, `Dec = -58.6254Â°`
+* **Target Coordinates (J2000):** `RA = 158.7438Ã‚Â°`, `Dec = -58.6254Ã‚Â°`
 * **Mosaic Reference:** Roman Adopt-a-Pixel ID `#586797` (Mosaic pixel `x = 31396, y = 13917`)
 * **Roman Level 3 Sky-Cell Tile:** `160m57x30y41` (`_coadd.asdf`)
-* **Filters Analyzed:** `F106` (`1.06 Âµm`), `F184` (`1.84 Âµm`), and `F213` (`2.13 Âµm`)
-* **Cutout Dimensions:** `200 Ã— 200 pixels` (`22.0" Ã— 22.0"` at `0.11"/pixel`)
+* **Filters Analyzed:** `F106` (`1.06 Ã‚Âµm`), `F184` (`1.84 Ã‚Âµm`), and `F213` (`2.13 Ã‚Âµm`)
+* **Cutout Dimensions:** `200 Ãƒâ€” 200 pixels` (`22.0" Ãƒâ€” 22.0"` at `0.11"/pixel`)
 
 ---
 
@@ -92,8 +92,8 @@ python test_mock_roman_pipeline.py
 
 ## Methodology Overview
 
-* **Tile Discovery:** Queries MAST for Level 3 `_coadd.asdf` mosaics overlapping `(158.7438Â°, -58.6254Â°)` and validates footprint coverage using spherical `s_region` polygons and `gwcs` bounding boxes.
-* **Alignment & Background Modeling:** Resamples `200 Ã— 200 px` cutouts onto a shared tangent-plane WCS (`reproject_adaptive`) and models diffuse H II gas emission using `photutils.background.Background2D`.
+* **Tile Discovery:** Queries MAST for Level 3 `_coadd.asdf` mosaics overlapping `(158.7438Ã‚Â°, -58.6254Ã‚Â°)` and validates footprint coverage using spherical `s_region` polygons and `gwcs` bounding boxes.
+* **Alignment & Background Modeling:** Resamples `200 Ãƒâ€” 200 px` cutouts onto a shared tangent-plane WCS (`reproject_adaptive`) and models diffuse H II gas emission using `photutils.background.Background2D`.
 * **Detection & AB Calibration:** Extracts sources from an inverse-variance weighted `F184 + F213` stack (`SNR >= 2.6`, `N_pix >= 8`) and converts surface brightness ($\mathrm{MJy\,sr^{-1}}$) inside Kron apertures into AB magnitudes via $m_{\mathrm{AB}} = -2.5 \log_{10}(F_\nu / 1\,\mathrm{Jy}) + 8.90$.
 
 ---
@@ -105,12 +105,12 @@ python test_mock_roman_pipeline.py
 * **NASA/IPAC IRSA:** Mid-infrared cross-matching against Spitzer/GLIMPSE and AllWISE catalogs.
 * **Core Libraries:** `astropy`, `roman_datamodels`, `gwcs`, `reproject`, `photutils`, `astroquery`, `numpy`, and `matplotlib`.
 
-## 📚 Project Documentation & Guides
+## ðŸ“š Project Documentation & Guides
 
 Complete technical documentation, pipeline walkthroughs, and automation guides are organized inside [`docs/`](docs/):
 
 | Guide | Folder | Contents |
 | :--- | :--- | :--- |
-| **Roman Space Telescope Master Book — Volume I** | [`docs/volume-1/`](docs/volume-1/) | Roman data levels (`L0–L5`), WCS, coronagraphy, and Carina Nebula photometry (`PDF`, `MD`, `IPYNB`) |
-| **Roman Space Telescope Master Book — Volume II** | [`docs/volume-2/`](docs/volume-2/) | Git workflows, CI/CD, scientific LaTeX reporting, and PowerShell automation (`PDF`, `MD`, `IPYNB`) |
+| **Roman Space Telescope Master Book â€” Volume I** | [`docs/volume-1/`](docs/volume-1/) | Roman data levels (`L0â€“L5`), WCS, coronagraphy, and Carina Nebula photometry (`PDF`, `MD`, `IPYNB`) |
+| **Roman Space Telescope Master Book â€” Volume II** | [`docs/volume-2/`](docs/volume-2/) | Git workflows, CI/CD, scientific LaTeX reporting, and PowerShell automation (`PDF`, `MD`, `IPYNB`) |
 | **Merging Markdown Files with PowerShell** | [`docs/merging-files-powershell-guide/`](docs/merging-files-powershell-guide/) | UTF-8 file concatenation recipes, `-Raw` spacing rules, and reusable snippets (`PDF`, `MD`, `IPYNB`) |
