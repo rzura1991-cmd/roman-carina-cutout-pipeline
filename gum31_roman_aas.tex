@@ -1,4 +1,4 @@
-% ==============================================================================
+﻿% ==============================================================================
 % Multi-Observatory Infrared Analysis of Carina Nebula / Gum 31 (Pixel \#586797)
 % Official AAS Journals Format (AASTeX v7.0.1)
 % ==============================================================================
@@ -60,7 +60,7 @@ To isolate the exact Level 3 calibrated coadd mosaics (\texttt{\_coadd.asdf}) co
 \section{Reduction \& Photometry Pipeline} \label{sec:methods}
 
 \subsection{WCS Alignment \& Nebular Background Modeling}
-Each $200 \times 200\text{ pixel}$ ($22.0'' \times 22.0''$) cutout is extracted via \texttt{astropy.nddata.Cutout2D} \citep{Astropy2022} and resampled onto a common tangent-plane WCS grid using flux-conserving adaptive reprojection (\texttt{reproject\_adaptive}). Because Gum 31 exhibits bright, spatially varying ionized gas emission, we estimate a smooth two-dimensional background mesh with \texttt{photutils.background.Background2D} \citep{Bradley2024} using $\sigma$-clipped median statistics prior to source detection.
+Each $200 \times 200\text{ pixel}$ ($22.0'' \times 22.0''$) cutout is extracted via boundary-safe \texttt{gwcs} array slicing \citep{Astropy2022} and resampled onto a common tangent-plane WCS grid using flux-conserving adaptive reprojection (\texttt{reproject\_adaptive}). Because Gum 31 exhibits bright, spatially varying ionized gas emission, we estimate a smooth two-dimensional background mesh with \texttt{photutils.background.Background2D} \citep{Bradley2024} using $\sigma$-clipped median statistics prior to source detection.
 
 \subsection{Source Detection \& AB-Magnitude Calibration}
 To maximize sensitivity to heavily reddened sources that drop out at $1.06\um$, we construct an inverse-variance weighted detection image combining F184 and F213. Segmentation and deblending are performed with \texttt{photutils.segmentation} \citep{Bradley2024} using a per-pixel signal-to-noise threshold of $\mathrm{SNR} \ge 2.6$ across $N_{\mathrm{pix}} \ge 8$ connected pixels, suppressing wispy nebular gas filaments.
