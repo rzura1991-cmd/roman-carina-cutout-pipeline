@@ -43,8 +43,10 @@ For full astrometric and photometric tables, see [`gum31_roman_report.md`](gum31
 ```text
 roman-carina-cutout-pipeline/
 ├── .github/
+│   ├── labeler.yml                       # Auto-labels PRs by file path (optional)
 │   ├── release.yml                       # Categorized GitHub Release notes configuration
 │   └── workflows/
+│       ├── auto-label.yml                # PR auto-labeler workflow (optional)
 │       ├── test.yml                      # Automated Python unit tests
 │       └── build-latex.yml               # Compiles AASTeX PDF + arXiv ZIP & publishes v* releases
 ├── roman_pixel_pipeline2.py              # MAST query, Cutout2D, reproject, Background2D & Kron photometry
