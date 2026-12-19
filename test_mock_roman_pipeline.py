@@ -1,4 +1,4 @@
-"""
+﻿"""
 Standalone Mock-Data Test Script for Roman Pixel #586797 Pipeline
 ----------------------------------------------------------------
 Generates synthetic 200x200 surface-brightness cutouts (MJy/sr) with a realistic
@@ -56,16 +56,25 @@ MOCK_CONFIG = {
 }
 
 def test_mock_roman_pipeline_custom_size(tmp_path):
-    """Verify mock pipeline runs cleanly with a custom cutout size."""
-    import subprocess
-    import sys
+    """Verify offline mock pipeline runs cleanly with a custom 100x100 cutout size."""
+    cfg = dict(MOCK_CONFIG)
+    cfg["cutout_size_px"] = 100
+    cfg["output_dir"] = str(tmp_path)
 
-    result = subprocess.run(
-        [sys.executable, "roman_pixel_pipeline2.py", "--size", "100"],
-        capture_output=True,
-        text=True,
-    )
-    assert result.returncode == 0, f"Pipeline failed: {result.stderr}"
+    run_mock_pipeline(cfg)
+
+    expected_files = [
+        tmp_path / "mock_pixel_586797_aligned.fits",
+        tmp_path / "mock_pixel_586797_catalog.csv",
+        tmp_path / "mock_pixel_586797_sources.reg",
+        tmp_path / "mock_pixel_586797_composite.png",
+    ]
+    for fpath in expected_files:
+        assert fpath.exists() and fpath.stat().st_size > 0, f"Missing output: {fpath}"
+
+    df = pd.read_csv(tmp_path / "mock_pixel_586797_catalog.csv")
+    assert len(df) >= 5, f"Expected >= 5 synthetic sources, got {len(df)}"
+    assert "classification" in df.columns
 
 
 def build_synthetic_wcs(ra_deg: float, dec_deg: float, size_px: int, scale_arcsec: float) -> WCS:
@@ -428,3 +437,5 @@ if __name__ == "__main__":
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         run_mock_pipeline(MOCK_CONFIG)
+
+
