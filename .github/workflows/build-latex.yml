@@ -1,4 +1,4 @@
-name: Build & Release AAS LaTeX Manuscript
+﻿name: Build & Release AAS LaTeX Manuscript
 
 on:
   push:
@@ -30,6 +30,7 @@ jobs:
             texlive-latex-recommended \
             texlive-latex-extra \
             texlive-publishers \
+            texlive-plain-generic \\
             texlive-science \
             texlive-bibtex-extra \
             biber
@@ -70,3 +71,4 @@ jobs:
           files: |
             docs/reports/REP-PY-01-AAS.pdf
             docs/reports/REP-PY-01-AAS-arxiv.tar.gz
+
