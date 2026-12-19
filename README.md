@@ -49,7 +49,7 @@ roman-carina-cutout-pipeline/
 │       ├── auto-label.yml                # PR auto-labeler workflow (optional)
 │       ├── test.yml                      # Automated Python unit tests
 │       └── build-latex.yml               # Compiles AASTeX PDF + arXiv ZIP & publishes v* releases
-├── roman_pixel_pipeline2.py              # MAST query, Cutout2D, reproject, Background2D & Kron photometry
+├── roman_pixel_pipeline2.py              # MAST query, boundary-safe gwcs slicing, reproject, Background2D & Kron photometry
 ├── crossmatch.py                         # ESA Gaia DR3 TAP cone search & parallax distance estimation
 ├── finder_and_ir_check.py                # Spitzer/GLIMPSE & AllWISE IRSA check + WCS finder chart
 ├── test_mock_roman_pipeline.py           # Offline unit test suite using synthetic ASDF/FITS cutouts
