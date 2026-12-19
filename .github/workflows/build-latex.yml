@@ -22,7 +22,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install TeX Live (AASTeX v7.0.1 + siunitx + physics)
+      - name: Install TeX Live (AASTeX v7.0.1 + siunitx + epsf)
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -30,13 +30,15 @@ jobs:
             texlive-latex-recommended \
             texlive-latex-extra \
             texlive-publishers \
-            texlive-plain-generic \\
+            texlive-plain-generic \
             texlive-science \
             texlive-bibtex-extra \
             biber
 
-      - name: Verify aastex701.cls is available
-        run: kpsewhich aastex701.cls
+      - name: Verify aastex701.cls and epsf.sty are available
+        run: |
+          kpsewhich aastex701.cls
+          kpsewhich epsf.sty
 
       - name: Compile REP-PY-01-AAS.pdf (4-Pass BibTeX Build)
         working-directory: docs/reports
@@ -71,4 +73,3 @@ jobs:
           files: |
             docs/reports/REP-PY-01-AAS.pdf
             docs/reports/REP-PY-01-AAS-arxiv.tar.gz
-
