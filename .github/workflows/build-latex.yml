@@ -3,112 +3,70 @@ name: Build & Release AAS LaTeX Manuscript
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'docs/reports/**'
+      - '.github/workflows/build-latex.yml'
     tags:
       - 'v*'
-    paths:
-      - '**.tex'
-      - '**.bib'
-      - 'sample_outputs/**'
-      - '.github/workflows/build-latex.yml'
-  pull_request:
-    branches: [ main ]
-    paths:
-      - '**.tex'
-      - '**.bib'
-      - 'sample_outputs/**'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-and-release:
-    name: Stamp release tag onto title page
-      if: startsWith(github.ref, 'refs/tags/v')
-      run: |
-          TAG_NAME="${GITHUB_REF_NAME}"
-          sed -i "s/\\\\reportnum{Release [^}]*}/\\\\reportnum{Release ${TAG_NAME}}/" "${{ steps.find_tex.outputs.tex_file }}"
-    name: Compile AASTeX PDF & arXiv Bundle
+  build-aas-pdf:
+    name: Compile AASTeX v7.0.1 PDF & Release Bundle
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Locate LaTeX manuscript
-        id: find_tex
+      - name: Install TeX Live (AASTeX v7.0.1 + siunitx + physics)
         run: |
-          if [ -f "gum31_roman_aas.tex" ]; then
-            TEX_PATH="gum31_roman_aas.tex"
-          elif [ -f "docs/gum31_roman_aas.tex" ]; then
-            TEX_PATH="docs/gum31_roman_aas.tex"
-          else
-            FOUND=$(find . -maxdepth 3 -name "*roman*.tex" | head -n 1)
-            TEX_PATH="${FOUND#./}"
-          fi
-          TEX_DIR=$(dirname "$TEX_PATH")
-          TEX_BASE=$(basename "$TEX_PATH" .tex)
-          echo "tex_file=$TEX_PATH" >> "$GITHUB_OUTPUT"
-          echo "tex_dir=$TEX_DIR" >> "$GITHUB_OUTPUT"
-          echo "tex_base=$TEX_BASE" >> "$GITHUB_OUTPUT"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-publishers \
+            texlive-science \
+            texlive-bibtex-extra \
+            biber
 
-      - name: Compile AASTeX PDF with BibTeX & Embed .bbl
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: ${{ steps.find_tex.outputs.tex_file }}
-          latexmk_use_lualatex: false
-          args: -pdf -bibtex -interaction=nonstopmode -halt-on-error
-          post_compile: |
-            BASE="${{ steps.find_tex.outputs.tex_base }}"
-            bibtex "$BASE" || true
-            cp "${BASE}.bbl" "${BASE}.bbl.saved"
+      - name: Verify aastex701.cls is available
+        run: kpsewhich aastex701.cls
 
-      - name: Package self-contained arXiv .tex and submission ZIP
-        working-directory: ${{ steps.find_tex.outputs.tex_dir }}
+      - name: Compile REP-PY-01-AAS.pdf (4-Pass BibTeX Build)
+        working-directory: docs/reports
         run: |
-          BASE="${{ steps.find_tex.outputs.tex_base }}"
-          python3 - << 'EOF'
-          import os, re
+          pdflatex -interaction=nonstopmode -halt-on-error REP-PY-01-AAS.tex
+          bibtex REP-PY-01-AAS
+          pdflatex -interaction=nonstopmode -halt-on-error REP-PY-01-AAS.tex
+          pdflatex -interaction=nonstopmode -halt-on-error REP-PY-01-AAS.tex
 
-          base = os.environ["BASE"]
-          with open(f"{base}.tex", "r", encoding="utf-8") as f:
-              tex = f.read()
-          with open(f"{base}.bbl.saved", "r", encoding="utf-8") as f:
-              bbl = f.read().rstrip()
+      - name: Package arXiv Submission Tarball
+        working-directory: docs/reports
+        run: |
+          tar -czvf REP-PY-01-AAS-arxiv.tar.gz \
+            REP-PY-01-AAS.tex \
+            REP-PY-01-AAS.bbl \
+            references.bib \
+            pixel_586797_observational_cmd.png \
+            pixel_586797_finder_chart.png
 
-          pattern = r'(?s)\\bibliography\{[^}]+\}\s*(?:\\bibliographystyle\{[^}]+\})?|\\bibliographystyle\{[^}]+\}\s*\\bibliography\{[^}]+\}'
-          standalone = re.sub(pattern, lambda _: bbl, tex, count=1)
-
-          with open(f"{base}_arxiv.tex", "w", encoding="utf-8") as f:
-              f.write(standalone)
-          EOF
-
-          rm -f "${BASE}.bbl.saved"
-          mkdir -p _arxiv_stage
-          cp "${BASE}_arxiv.tex" _arxiv_stage/
-          if [ -d "sample_outputs" ]; then
-            mkdir -p _arxiv_stage/sample_outputs
-            find sample_outputs -maxdepth 2 \( -name "*.png" -o -name "*.jpg" -o -name "*.pdf" -o -name "*.eps" \) -exec cp {} _arxiv_stage/sample_outputs/ \;
-          fi
-          (cd _arxiv_stage && zip -r "../${BASE}_arxiv_bundle.zip" .)
-          rm -rf _arxiv_stage
-        env:
-          BASE: ${{ steps.find_tex.outputs.tex_base }}
-
-      - name: Upload compiled AAS PDF & arXiv bundle artifacts
+      - name: Upload Compiled PDF & arXiv Bundle Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: gum31-roman-aas-release-assets
+          name: REP-PY-01-AAS-Manuscript
           path: |
-            ${{ steps.find_tex.outputs.tex_dir }}/${{ steps.find_tex.outputs.tex_base }}.pdf
-            ${{ steps.find_tex.outputs.tex_dir }}/${{ steps.find_tex.outputs.tex_base }}_arxiv_bundle.zip
-          retention-days: 30
+            docs/reports/REP-PY-01-AAS.pdf
+            docs/reports/REP-PY-01-AAS-arxiv.tar.gz
 
-      - name: Publish GitHub Release on version tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Attach Artifacts to GitHub Release (on Tag Push)
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
           files: |
-            ${{ steps.find_tex.outputs.tex_dir }}/${{ steps.find_tex.outputs.tex_base }}.pdf
-            ${{ steps.find_tex.outputs.tex_dir }}/${{ steps.find_tex.outputs.tex_base }}_arxiv_bundle.zip
+            docs/reports/REP-PY-01-AAS.pdf
+            docs/reports/REP-PY-01-AAS-arxiv.tar.gz

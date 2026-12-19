@@ -1,0 +1,130 @@
+﻿\documentclass[twocolumn]{aastex701}
+
+\usepackage{amsmath}
+\usepackage{siunitx}
+
+\sisetup{
+    separate-uncertainty = true,
+    detect-weight = true,
+    detect-family = true
+}
+\DeclareSIUnit\jansky{Jy}
+\DeclareSIUnit\parsec{pc}
+\DeclareSIUnit\year{yr}
+
+\newcommand{\FOneZeroSix}{\texttt{F106}}
+\newcommand{\FOneEightFour}{\texttt{F184}}
+\newcommand{\FTwoOneThree}{\texttt{F213}}
+\newcommand{\Gum}{\mbox{Gum~31}}
+\newcommand{\RomanTel}{\textit{Nancy Grace Roman Space Telescope}}
+
+\shorttitle{Near-Infrared Protostar Photometry in Gum~31}
+\shortauthors{Zura}
+
+\begin{document}
+
+\title{Near-Infrared Forced Photometry, Dust Extinction, and Observational Color--Magnitude Analysis of Embedded Protostars in Gum~31}
+
+\author[orcid=0009-0007-8806-8710]{Raul Zura}
+\affiliation{Independent Observational \& Computational Astrophysics Research, San Salvador, El Salvador}
+\email{raul.zura@example.com}
+
+\begin{abstract}
+We present multi-band near-infrared forced Kron photometry and multi-wavelength archival cross-matching for a \qtyproduct{200 x 200}{pixel} (\qtyproduct{22 x 22}{\arcsec}) cutout centered on the \Gum\ star-forming region in the Carina Complex ($\mathrm{RA} = \ang{158.7438}$, $\mathrm{Dec} = \ang{-58.6254}$, Pixel ID~\texttt{586797}) using simulated Level~3 \RomanTel\ Wide Field Instrument (WFI) imaging in \FOneZeroSix\ (\SI{1.06}{\micro\metre}), \FOneEightFour\ (\SI{1.84}{\micro\metre}), and \FTwoOneThree\ (\SI{2.13}{\micro\metre}). Using generalized non-linear World Coordinate System (\texttt{gwcs}) transformations, 2D sigma-clipped nebular background subtraction, and inverse-variance detection stacking, we construct an observational near-infrared Color--Magnitude Diagram (\FTwoOneThree\ vs.\ $\FOneZeroSix - \FTwoOneThree$) and cross-match red candidates against ESA \textit{Gaia}~DR3 and NASA/IPAC IRSA (\textit{Spitzer}~GLIMPSE and AllWISE) catalogs to isolate deeply embedded Young Stellar Objects (YSOs).
+\end{abstract}
+
+\keywords{Star formation (1569) --- Protostars (1302) --- Interstellar dust extinction (837) --- Near infrared astronomy (1093) --- Photometry (1234) --- Space telescopes (1547)}
+
+\section{Introduction and Astrophysical Context}
+\label{sec:intro}
+Massive star-forming \ion{H}{2} regions such as \Gum\ ($d \approx \SI{2.5}{\kilo\parsec}$) harbor young stellar populations still embedded within dense molecular cloud cores. Because interstellar dust extinction $A_\lambda$ decreases strongly with wavelength across the near-infrared ($\lambda \approx \SIrange{1.0}{2.2}{\micro\metre}$), short-wavelength photons in \FOneZeroSix\ (\SI{1.06}{\micro\metre}) suffer severe scattering and absorption, whereas \FTwoOneThree\ (\SI{2.13}{\micro\metre}) penetrates deep into circumstellar envelopes. Combining high-angular-resolution (\SI{0.11}{\arcsec\per pixel}) Roman photometry with optical \textit{Gaia}~DR3 astrometry and mid-infrared \textit{Spitzer}/AllWISE excess measurements enables empirical separation of unreddened foreground field stars from embedded Class~I/II protostars.
+
+\section{Data Reduction and Photometric Calibration}
+\label{sec:methods}
+All reduction steps were executed reproducibly via \texttt{roman\_pixel\_pipeline2.py} (\texttt{PY-01}--\texttt{PY-16}):
+\begin{enumerate}
+    \item \textbf{ASDF Data Model \& Tangent-Plane Reprojection:} Level~3 \texttt{\_coadd.asdf} files were loaded via \texttt{roman\_datamodels}, inverted using \texttt{dm.meta.wcs}, and resampled onto a common \SI{0.11}{\arcsec\per pixel} \texttt{RA---TAN} grid using flux-conserving adaptive reprojection (\texttt{reproject\_adaptive}).
+    \item \textbf{Nebular Background Subtraction:} Diffuse \ion{H}{2} emission was modeled using a $3\sigma$-clipped \qtyproduct{24 x 24}{pixel} (\SI{2.64}{\arcsec}) median mesh (\texttt{Background2D}) and subtracted prior to detection.
+    \item \textbf{Inverse-Variance Stacking \& Forced Photometry:} Sources were detected above $3.2\sigma$ across $\ge 9$ contiguous pixels on an inverse-variance weighted $\FOneEightFour + \FTwoOneThree$ stack, deblended across 32 logarithmic levels, and measured via forced Kron apertures across all filters.
+\end{enumerate}
+
+Integrated surface-brightness pixel sums ($\Sigma I_\nu$ in $\mathrm{MJy\,sr^{-1}}$) were converted to monochromatic flux density $F_\nu$ (in \si{\jansky}) and Pogson AB magnitudes \citep{Oke1983} via:
+\begin{equation}
+\begin{split}
+    F_\nu &= \left(\sum_{i \in \mathcal{A}} I_{\nu,i}\right) \times 10^6 \times \Omega_{\mathrm{px}}, \\
+    m_{\mathrm{AB}} &= -2.5 \log_{10}\!\left(\frac{F_\nu}{\SI{3631}{\jansky}}\right),
+\end{split}
+\label{eq:ab_mag}
+\end{equation}
+where $\Omega_{\mathrm{px}} \approx \SI{2.844e-13}{\steradian}$ is the solid angle of a \SI{0.11}{\arcsec} Roman pixel extracted from \texttt{dm.meta.photometry.pixelarea\_steradians}. Photometric uncertainties follow first-order error propagation from the background RMS map:
+\begin{equation}
+    \sigma_{m} = \frac{2.5}{\ln(10)} \left(\frac{\sigma_{F_\nu}}{F_\nu}\right).
+    \label{eq:mag_err}
+\end{equation}
+
+\section{Observational Results}
+\label{sec:results}
+
+\subsection{Photometric \& Archival Cross-Match Summary}
+Table~\ref{tab:gum31_candidates} summarizes the seven \textit{Gaia}~DR3-unseen sources extracted from Pixel~\texttt{586797} (\texttt{pixel\_586797\_gaia\_unseen\_summary.csv}) and queried within \SI{3.0}{\arcsec} against NASA/IPAC IRSA (\textit{Spitzer}~GLIMPSE and AllWISE) catalogs. Two distinct physical regimes emerge:
+\begin{itemize}
+    \item \textbf{Compact Reddened YSO Candidates (\texttt{\#11}, \texttt{\#15}, \texttt{\#13}):} Exhibit compact point-spread profiles ($\mathrm{FWHM} = \SIrange{2.05}{3.66}{px}$) combined with strong dust reddening ($\FOneZeroSix - \FTwoOneThree = +1.45$ to $+\SI{1.64}{mag}$), consistent with dust-enshrouded protostars hidden behind \Gum's molecular ridge.
+    \item \textbf{Extended Nebular / Cluster Sources (\texttt{\#40}, \texttt{\#36}, \texttt{\#37}):} Display broad spatial profiles ($\mathrm{FWHM} = \SIrange{6.48}{9.69}{px}$) and moderate colors ($+0.30$ to $+\SI{1.19}{mag}$), demonstrating the necessity of morphological screening in dense \ion{H}{2} complexes.
+\end{itemize}
+None of the seven sources return resolved counterparts within \SI{3.0}{\arcsec} in legacy \textit{Spitzer}/GLIMPSE or AllWISE catalogs, underscoring the \RomanTel's breakthrough sensitivity and \SI{0.11}{\arcsec\per pixel} angular resolution in crowded star-forming environments.
+
+\begin{deluxetable*}{l@{\extracolsep{\fill}}rrrrrrrr}
+\tablecaption{Measured Photometry and Morphology of \textit{Gaia}-Unseen Sources in \Gum\ (Pixel~\texttt{586797})\label{tab:gum31_candidates}}
+\tablewidth{0pt}
+\tablehead{
+    \colhead{ID} &
+    \colhead{RA (\si{\degree})} &
+    \colhead{Dec (\si{\degree})} &
+    \colhead{\FOneZeroSix} &
+    \colhead{\FOneEightFour} &
+    \colhead{\FTwoOneThree} &
+    \colhead{$\FOneZeroSix - \FTwoOneThree$} &
+    \colhead{FWHM (\si{px})} &
+    \colhead{IRSA Mid-IR}
+}
+\startdata
+\texttt{\#40} & $158.741935$ & $-58.624091$ & $16.89$ & $16.34$ & $16.50$ & $+0.39$ & $9.69$ & None \\
+\texttt{\#36} & $158.747514$ & $-58.625383$ & $20.54$ & $19.32$ & $19.36$ & $+1.19$ & $6.59$ & None \\
+\texttt{\#11} & $158.743798$ & $-58.626442$ & $25.75$ & $23.79$ & $24.10$ & $+1.64$ & $2.05$ & None \\
+\texttt{\#15} & $158.744710$ & $-58.624893$ & $23.83$ & $22.33$ & $22.31$ & $+1.52$ & $3.66$ & None \\
+\texttt{\#13} & $158.749166$ & $-58.625262$ & $24.25$ & $22.70$ & $22.80$ & $+1.45$ & $2.90$ & None \\
+\texttt{\#04} & $158.743620$ & $-58.627661$ & $24.77$ & $24.24$ & $24.44$ & $+0.33$ & $2.19$ & None \\
+\texttt{\#37} & $158.747681$ & $-58.624821$ & $20.16$ & $19.84$ & $19.86$ & $+0.30$ & $6.48$ & None \\
+\enddata
+\tablecomments{All magnitudes are calibrated on the Pogson AB system via Equations~\eqref{eq:ab_mag}--\eqref{eq:mag_err}. None of the seven candidates exhibit optical counterparts within \SI{1.5}{\arcsec} in \textit{Gaia}~DR3 or resolved mid-IR matches within \SI{3.0}{\arcsec} in \textit{Spitzer}/GLIMPSE or AllWISE.}
+\end{deluxetable*}
+
+\subsection{Observational Near-Infrared Color--Magnitude Diagram}
+Figure~\ref{fig:gum31_cmd} presents the observational Color--Magnitude Diagram ($\FTwoOneThree$ vs.\ $\FOneZeroSix - \FTwoOneThree$) generated from \texttt{pixel\_586797\_source\_catalog.csv}. Unreddened foreground stars cluster near $\FOneZeroSix - \FTwoOneThree \approx \SIrange{0.0}{0.8}{mag}$, whereas compact embedded protostar candidates such as \texttt{\#11} ($\FOneZeroSix - \FTwoOneThree = +\SI{1.64}{mag}$) and \texttt{\#15} ($+\SI{1.52}{mag}$) shift rightward past the $\SI{1.5}{mag}$ reddening threshold due to circumstellar dust extinction.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{pixel_586797_observational_cmd.png}
+    \caption{Observational near-infrared Color--Magnitude Diagram ($\FTwoOneThree$ AB magnitude vs.\ $\FOneZeroSix - \FTwoOneThree$ color index) for all detected sources in the \Gum\ Pixel~\texttt{586797} cutout. Point stars (blue circles), candidate/red IR galaxies (green/gold diamonds), and deeply embedded protostars (crimson stars, including \texttt{\#11} and \texttt{\#15}) are separated at the $\FOneZeroSix - \FTwoOneThree = \SI{1.5}{mag}$ reddening threshold (dashed vertical line).}
+\label{fig:gum31_cmd}
+\end{figure}
+\subsection{Spatial Distribution \& Astrometric Finder Chart}
+Figure~\ref{fig:gum31_finder} shows the \texttt{WCS}-projected \FTwoOneThree\ (\SI{2.13}{\micro\metre}) finder chart produced by \texttt{finder\_and\_ir\_check.py} (\texttt{PY-16}) over the \qtyproduct{22 x 22}{\arcsec} Pixel~\texttt{586797} field. Plotting the seven \textit{Gaia}-unseen targets across the Equatorial J2000 coordinate grid confirms that the compact reddened candidates (\texttt{\#11}, \texttt{\#13}, and \texttt{\#15}) trace the high-extinction dust ridge rather than detector edge artifacts, while the extended cluster core sources (\texttt{\#36} and \texttt{\#37}) resolve cleanly at sub-arcsecond separation (\SI{0.11}{\arcsec\per pixel}).
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{pixel_586797_finder_chart.png}
+\caption{Astrometric \texttt{WCS} finder chart of the \Gum\ Pixel~\texttt{586797} cutout in the \RomanTel\ \FTwoOneThree\ (\SI{2.13}{\micro\metre}) band rendered with \texttt{ZScale} + \texttt{AsinhStretch}. Annotated markers indicate the seven \textit{Gaia}~DR3-unseen sources from Table~\ref{tab:gum31_candidates}, accompanied by a \SI{2.0}{\arcsec} ($\sim \SI{5300}{AU}$ at $d \approx \SI{2.5}{\kilo\parsec}$) angular scale bar.}
+\label{fig:gum31_finder}
+\end{figure}
+\section{Conclusion}
+\label{sec:conclusion}
+Combining Roman's sub-arcsecond \FTwoOneThree\ imaging with forced multi-band Kron photometry and archival \textit{Gaia}~DR3 / IRSA cross-matching successfully separates foreground stellar populations from dust-enshrouded protostars in \Gum. Future work will incorporate multi-scale \textit{`a trous} wavelet background decomposition (\texttt{PY-16}) to refine faint-source photometry inside bright nebular filaments.
+\begin{acknowledgments}
+This research made use of simulated data products from the \RomanTel\ archived at the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute, alongside archival catalogs from the European Space Agency (ESA) mission \textit{Gaia} and the NASA/IPAC Infrared Science Archive (IRSA).
+\end{acknowledgments}
+\facilities{Roman (WFI), Gaia, Spitzer (IRAC), WISE}
+\software{Astropy \citep{Astropy2022}, Photutils, Astroquery, Reproject, Roman Datamodels, Matplotlib, NumPy, Pandas}
+\bibliographystyle{aasjournalv7}
+\bibliography{references}
+\end{document}
+
