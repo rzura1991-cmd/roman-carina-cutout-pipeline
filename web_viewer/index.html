@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Roman WFI Cutout Viewer — Gum 31 (#586797)</title>
+    <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: flex-start; gap: 20px; padding: 20px; }
+    canvas { width: 400px; height: 400px; flex-shrink: 0; border: 1px solid #334155; cursor: crosshair; background: #020617; }
+    #panel { width: 300px; max-height: 400px; overflow-y: auto; box-sizing: border-box; background: #1e293b; padding: 16px; border-radius: 6px; font-size: 13px; line-height: 1.4; }
+    h2 { margin-top: 0; font-size: 16px; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <canvas id="cutoutCanvas" width="400" height="400"></canvas>
+  <div id="panel">
+    <h2>Gum 31 Source Inspector</h2>
+    <p id="status">Loading catalog...</p>
+    <pre id="details">Click any source circle on the cutout.</pre>
+  </div>
+  <script src="viewer.js"></script>
+</body>
+</html>

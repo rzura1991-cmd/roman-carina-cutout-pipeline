@@ -22,6 +22,8 @@ Capabilities:
        - Multi-panel diagnostic & RGB visual composite (pixel_586797_multi_obs_composite.png)
 """
 
+import json 
+import math
 import os
 import warnings
 from pathlib import Path
@@ -40,6 +42,7 @@ from astropy.nddata import Cutout2D
 from astropy.stats import SigmaClip
 from astropy.visualization import make_lupton_rgb, simple_norm
 from astropy.wcs import WCS
+from astropy.visualization import simple_norm
 
 from astroquery.mast import Observations, MastMissions
 from photutils.background import Background2D, MedianBackground
@@ -722,6 +725,56 @@ def export_ds9_region_file(cat_df: pd.DataFrame, reg_path: Path) -> None:
     reg_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"[Export] Saved DS9 / Aladin region file -> {reg_path}")
 
+if len(cat_df) > 0:
+    csv_path = out_dir / f"{prefix}_source_catalog.csv"
+    cat_df.to_csv(csv_path, index=False)
+    print(f"[Export] Saved source catalog CSV -> {csv_path}")
+    export_ds9_region_file(cat_df, out_dir / f"{prefix}_sources.reg")
+    export_sources_json(cat_df, out_dir / "sources.json")
+
+
+def export_sources_json(cat_df: pd.DataFrame, json_path: Path) -> None:
+    """Export source catalog to browser-safe JSON for the interactive JS cutout viewer."""
+
+    def clean_val(val):
+        if val is None or isinstance(val, (bool, str)):
+            return val
+        if isinstance(val, (np.integer, int)):
+            return int(val)
+        if isinstance(val, (np.floating, float)):
+            fval = float(val)
+            return None if not math.isfinite(fval) else round(fval, 6)
+        return str(val)
+
+    sources_list = []
+    for _, row in cat_df.iterrows():
+        sources_list.append({
+            "id": clean_val(row["id"]),
+            "x_px": clean_val(row["x_px"]),
+            "y_px": clean_val(row["y_px"]),
+            "ra_deg": clean_val(row["ra_deg"]),
+            "dec_deg": clean_val(row["dec_deg"]),
+            "f106_ab_mag": clean_val(row.get("f106_ab_mag")),
+            "f184_ab_mag": clean_val(row.get("f184_ab_mag")),
+            "f213_ab_mag": clean_val(row.get("f213_ab_mag")),
+            "color_f106_minus_f213": clean_val(row.get("color_f106_minus_f213")),
+            "fwhm_px": clean_val(row["fwhm_px"]),
+            "ellipticity": clean_val(row["ellipticity"]),
+            "kron_radius_px": clean_val(row["kron_radius_px"]),
+            "classification": clean_val(row["classification"]),
+        })
+
+    payload = {
+        "target": CONFIG["target_name"],
+        "pixel_id": int(CONFIG["pixel_id"]),
+        "cutout_size_px": int(CONFIG["cutout_size_px"]),
+        "pixel_scale_arcsec": float(CONFIG["roman_pixel_scale_arcsec"]),
+        "source_count": len(sources_list),
+        "sources": sources_list,
+    }
+
+    json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"[Export] Saved interactive web catalog JSON -> {json_path}")
 
 # ==============================================================================
 # 6. MULTI-EXTENSION FITS & DIAGNOSTIC VISUALIZATION
@@ -906,6 +959,10 @@ def main():
                 "photmjsr": layer["photmjsr"],
                 "pixelarea_sr": layer["pixelarea_sr"],
             }
+
+    if "F213" in aligned_roman:
+        f213_norm = simple_norm(aligned_roman["F213"]["data"], stretch="asinh", percent=99.5)
+        plt.imsave(out_dir / "cutout_f213.png", f213_norm(aligned_roman["F213"]["data"], cmap="inferno", origin="lower")
 
     # Step 4: Automatically fetch & reproject overlapping HST and JWST mosaics
     hst_layer = fetch_and_reproject_ancillary("HST", ra, dec, ref_wcs, ref_shape, out_dir)
