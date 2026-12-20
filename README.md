@@ -63,6 +63,12 @@ roman-carina-cutout-pipeline/
 └── sample_outputs/                       # Generated PNG figures and CSV catalogs
     ├── pixel_586797_multi_obs_composite.png
     └── pixel_586797_gaia_unseen_finder.png
+└── web_viewer/                         # Interactive JS/HTML5 canvas cutout & source inspector
+    ├── index.html                      # Flexbox UI layout & fixed-height JSON metadata panel
+    ├── viewer.js                       # FITS-to-canvas overlay, gold reticle & Web Audio pitch
+    ├── sources.json                    # Browser-safe Gum 31 catalog export (47 sources)
+    └── cutout_f213.png                 # Asinh-stretched Roman WFI F213 cutout (200x200 px)
+
 ```
 
 ---
