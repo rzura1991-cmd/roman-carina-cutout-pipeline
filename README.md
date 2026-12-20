@@ -61,8 +61,8 @@ roman-carina-cutout-pipeline/
 ├── CITATION.cff                          # GitHub & Zenodo software citation metadata
 ├── .zenodo.json                          # Custom Zenodo community, keywords & related identifiers
 └── sample_outputs/                       # Generated PNG figures and CSV catalogs
-    ├── pixel_586797_multi_obs_composite.png
-    └── pixel_586797_gaia_unseen_finder.png
+│   ├── pixel_586797_multi_obs_composite.png
+│   └── pixel_586797_gaia_unseen_finder.png
 └── web_viewer/                         # Interactive JS/HTML5 canvas cutout & source inspector
     ├── index.html                      # Flexbox UI layout & fixed-height JSON metadata panel
     ├── viewer.js                       # FITS-to-canvas overlay, gold reticle & Web Audio pitch
