@@ -9,6 +9,9 @@
 [![Archive: MAST](https://shields.io/badge/Archive-MAST%20%7C%20Roman%20L3-0B3D91)](https://stsci.edu)
 [![Cross-Match: Gaia DR3 & IRSA](https://shields.io/badge/Cross--Match-Gaia%20DR3%20%7C%20IRSA-2E8B57)](https://esa.int)
 
+**Interactive Browser Cutout Viewer:** [Launch Gum 31 Source Inspector](https://rzura1991-cmd.github.io/roman-carina-cutout-pipeline/web_viewer/)
+
+
 A reproducible Python astrophysics pipeline for retrieving calibrated **Nancy Grace Roman Space Telescope Wide Field Instrument (WFI)** Level 3 mosaic cutouts (`_coadd.asdf`), performing multi-band WCS alignment, 2D nebular background subtraction, forced Kron AB-magnitude photometry, and multi-archive cross-matching against **ESA Gaia DR3** and **NASA/IPAC IRSA** (Spitzer/GLIMPSE & AllWISE).
 
 
@@ -60,7 +63,7 @@ roman-carina-cutout-pipeline/
 ├── references.bib                        # NASA ADS BibTeX entries (Roman WFI, Gaia DR3, GLIMPSE, WISE, Astropy)
 ├── CITATION.cff                          # GitHub & Zenodo software citation metadata
 ├── .zenodo.json                          # Custom Zenodo community, keywords & related identifiers
-└── sample_outputs/                       # Generated PNG figures and CSV catalogs
+├── sample_outputs/                       # Generated PNG figures and CSV catalogs
 │   ├── pixel_586797_multi_obs_composite.png
 │   └── pixel_586797_gaia_unseen_finder.png
 └── web_viewer/                         # Interactive JS/HTML5 canvas cutout & source inspector
